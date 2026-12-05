@@ -3,7 +3,11 @@
 <main class="coleccion contenedor">
 
   <!-- Sin tilde a propósito: Cloudy no tiene la "á" -->
-  <h1 id="catalogo-titulo" class="titulo-pildora">Catalogo de juegos</h1>
+  <div class="titulo-con-boton">
+    <h1 id="catalogo-titulo" class="titulo-pildora">Catalogo de juegos</h1>
+    <!-- Ancla al modal: la URL pasa a /coleccion#nuevo-juego y el CSS (:target) lo muestra -->
+    <a href="#nuevo-juego" class="boton-mas" aria-label="Añadir un juego al catálogo">+</a>
+  </div>
   <p class="coleccion__total"><%= totalJuegos %> juegos en el catálogo · página <%= paginaActual %> de <%= totalPaginas %></p>
 
   <% if (juegos.length === 0) { %>
@@ -16,6 +20,7 @@
           <li class="juego">
             <a href="/juego/<%= juego.id %>" class="juego__enlace" aria-label="Ver ficha de <%= juego.titulo %>">
               <div class="portada portada--<%= juego.portada %>">
+                <% if (juego.imagen) { %><img class="portada__imagen" src="<%= juego.imagen %>" alt=""><% } %>
                 <span class="portada__plataforma"><%= juego.plataforma %></span>
                 <span class="portada__titulo"><%= juego.titulo %></span>
                 <span class="portada__formato"><%= juego.genero %></span>
@@ -29,6 +34,63 @@
 
     <%- include('partials/paginacion', { url: '/coleccion', ancla: 'catalogo-titulo' }) %>
   <% } %>
+
+  <!-- MODAL "AÑADIR JUEGO": oculto hasta que la URL termina en #nuevo-juego (.modal:target en componentes.css) -->
+  <div id="nuevo-juego" class="modal" role="dialog" aria-labelledby="nuevo-juego-titulo">
+    <div class="ventana modal__ventana">
+      <div class="ventana__barra">
+        <span id="nuevo-juego-titulo">nuevo_juego.exe</span>
+        <span class="ventana__botones" aria-hidden="true"><span></span><span></span></span>
+      </div>
+
+      <!-- Al enviar: POST a /agregar-juego con cada campo según su "name" -->
+      <form action="/agregar-juego" method="POST" class="ventana__cuerpo modal__form">
+
+        <div class="campo">
+          <label for="juego-titulo">Título</label>
+          <input id="juego-titulo" name="titulo" type="text" required>
+        </div>
+
+        <div class="campo">
+          <label for="juego-plataforma">Plataforma</label>
+          <input id="juego-plataforma" name="plataforma" type="text" placeholder="PS5, Switch, PC…" required>
+        </div>
+
+        <div class="campo">
+          <label for="juego-genero">Género</label>
+          <input id="juego-genero" name="genero" type="text" placeholder="Aventura, RPG, Puzle…" required>
+        </div>
+
+        <div class="campo">
+          <label for="juego-anio">Año</label>
+          <input id="juego-anio" name="anio" type="number" min="1970" max="2100" required>
+        </div>
+
+        <div class="campo">
+          <label for="juego-imagen">Enlace de la imagen (opcional)</label>
+          <!-- type="url": el navegador comprueba que sea un enlace válido antes de enviar -->
+          <input id="juego-imagen" name="imagen" type="url" placeholder="https://…" aria-describedby="juego-imagen-ayuda">
+          <small id="juego-imagen-ayuda" class="modal__ayuda">Si lo dejas vacío, la portada usa el estilo de abajo.</small>
+        </div>
+
+        <div class="campo">
+          <label for="juego-portada">Estilo de portada</label>
+          <select id="juego-portada" name="portada">
+            <% portadas.forEach(function (portada) { %>
+              <option value="<%= portada %>"><%= portada %></option>
+            <% }); %>
+          </select>
+        </div>
+
+        <div class="modal__botones">
+          <!-- Cancelar quita #nuevo-juego de la URL y el modal se oculta -->
+          <a href="#catalogo-titulo" class="boton boton--gris">Cancelar</a>
+          <button type="submit" class="boton boton--azul">Guardar juego</button>
+        </div>
+
+      </form>
+    </div>
+  </div>
 
 </main>
 

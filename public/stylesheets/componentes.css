@@ -315,6 +315,56 @@
   transform: none; /* que no haga el efecto de pulsado */
 }
 
+/* ---------- Título con botón + redondo a la derecha (perfil y catálogo) ---------- */
+.titulo-con-boton {
+  position: relative; /* referencia para colocar el + con position: absolute */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.boton-mas {
+  position: absolute;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  /* Azul sólido y no el degradado: el + blanco sobre la parte clara no contrasta */
+  background: var(--azul-medio);
+  border: 3px solid var(--blanco);
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.35), 0 4px 10px rgba(13, 58, 140, 0.35);
+  font-family: var(--fuente-pixel);
+  font-size: 34px;
+  line-height: 1;
+  color: var(--blanco);
+  text-decoration: none;
+}
+
+.boton-mas:hover {
+  color: var(--blanco);
+  filter: brightness(1.15);
+}
+
+.boton-mas:active {
+  transform: translateY(2px);
+}
+
+/* Móvil: el + deja de ir encima y se coloca al lado del título,
+   para que no lo tape si la pantalla es estrecha */
+@media (max-width: 600px) {
+  .titulo-con-boton {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .boton-mas {
+    position: static;
+  }
+}
+
 /* ---------- Modal solo con CSS ---------- */
 /* Oculto por defecto. Se muestra cuando su id está en la URL tras el #
    (/perfil#nueva-copia): eso es lo que significa :target. */

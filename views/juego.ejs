@@ -18,6 +18,7 @@
         <!-- Misma portada que en la estantería de Inicio -->
         <div class="ficha__portada">
           <div class="portada portada--<%= juego.portada %>" aria-hidden="true">
+            <% if (juego.imagen) { %><img class="portada__imagen" src="<%= juego.imagen %>" alt=""><% } %>
             <span class="portada__plataforma"><%= juego.plataforma %></span>
             <span class="portada__titulo"><%= juego.titulo %></span>
             <span class="portada__formato"><%= juego.genero %></span>

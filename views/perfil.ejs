@@ -62,10 +62,10 @@
 
   <!-- CATÁLOGO DE COPIAS: misma estantería que en Inicio (estilos en index.css) -->
   <section class="perfil__coleccion" aria-labelledby="coleccion-titulo">
-    <div class="perfil__coleccion-cabecera">
+    <div class="titulo-con-boton">
       <h2 id="coleccion-titulo" class="titulo-pildora">Mi coleccion</h2>
       <!-- Ancla al modal: la URL pasa a /perfil#nueva-copia y el CSS (:target) lo muestra -->
-      <a href="#nueva-copia" class="perfil__boton-mas" aria-label="Añadir una copia a tu colección">+</a>
+      <a href="#nueva-copia" class="boton-mas" aria-label="Añadir una copia a tu colección">+</a>
     </div>
 
     <% if (usuario.totalCopias === 0) { %>
@@ -79,6 +79,7 @@
               <!-- juegoId y no id: la ficha /juego/:id busca por id de JUEGO -->
               <a href="/juego/<%= copia.juegoId %>" class="juego__enlace" aria-label="Ver ficha de <%= copia.titulo %>">
                 <div class="portada portada--<%= copia.portada %>">
+                  <% if (copia.imagen) { %><img class="portada__imagen" src="<%= copia.imagen %>" alt=""><% } %>
                   <span class="portada__plataforma"><%= copia.plataforma %></span>
                   <span class="portada__titulo"><%= copia.titulo %></span>
                   <span class="portada__formato"><%= copia.formato %></span>

@@ -6,7 +6,8 @@
       "plataforma": "PS5",
       "genero": "Carreras",
       "anio": 2025,
-      "portada": "neon"
+      "portada": "neon",
+      "imagen": ""
     },
     {
       "id": 2,
@@ -14,7 +15,8 @@
       "plataforma": "Switch",
       "genero": "Aventura",
       "anio": 2024,
-      "portada": "kitty"
+      "portada": "kitty",
+      "imagen": ""
     },
     {
       "id": 3,
@@ -22,7 +24,8 @@
       "plataforma": "N64",
       "genero": "Plataformas",
       "anio": 1999,
-      "portada": "star"
+      "portada": "star",
+      "imagen": ""
     },
     {
       "id": 4,
@@ -30,7 +33,8 @@
       "plataforma": "Game Boy Color",
       "genero": "Puzle",
       "anio": 2001,
-      "portada": "bubble"
+      "portada": "bubble",
+      "imagen": ""
     },
     {
       "id": 5,
@@ -38,7 +42,8 @@
       "plataforma": "PC",
       "genero": "RPG",
       "anio": 2026,
-      "portada": "dungeon"
+      "portada": "dungeon",
+      "imagen": ""
     },
     {
       "id": 6,
@@ -46,7 +51,8 @@
       "plataforma": "Xbox Series",
       "genero": "Deportes",
       "anio": 2025,
-      "portada": "skate"
+      "portada": "skate",
+      "imagen": ""
     },
     {
       "id": 7,
@@ -54,7 +60,8 @@
       "plataforma": "Switch",
       "genero": "Simulación",
       "anio": 2023,
-      "portada": "kitty"
+      "portada": "kitty",
+      "imagen": ""
     },
     {
       "id": 8,
@@ -62,7 +69,8 @@
       "plataforma": "PS2",
       "genero": "Carreras",
       "anio": 2004,
-      "portada": "neon"
+      "portada": "neon",
+      "imagen": ""
     },
     {
       "id": 9,
@@ -70,7 +78,8 @@
       "plataforma": "PC",
       "genero": "Terror",
       "anio": 2022,
-      "portada": "dungeon"
+      "portada": "dungeon",
+      "imagen": ""
     },
     {
       "id": 10,
@@ -78,7 +87,8 @@
       "plataforma": "GameCube",
       "genero": "Carreras",
       "anio": 2003,
-      "portada": "star"
+      "portada": "star",
+      "imagen": ""
     },
     {
       "id": 11,
@@ -86,7 +96,8 @@
       "plataforma": "Nintendo DS",
       "genero": "Simulación",
       "anio": 2008,
-      "portada": "bubble"
+      "portada": "bubble",
+      "imagen": ""
     },
     {
       "id": 12,
@@ -94,7 +105,8 @@
       "plataforma": "PS4",
       "genero": "Lucha",
       "anio": 2018,
-      "portada": "skate"
+      "portada": "skate",
+      "imagen": ""
     },
     {
       "id": 13,
@@ -102,7 +114,8 @@
       "plataforma": "PS5",
       "genero": "Aventura",
       "anio": 2024,
-      "portada": "neon"
+      "portada": "neon",
+      "imagen": ""
     },
     {
       "id": 14,
@@ -110,7 +123,8 @@
       "plataforma": "Game Boy Color",
       "genero": "Puzle",
       "anio": 1998,
-      "portada": "bubble"
+      "portada": "bubble",
+      "imagen": ""
     },
     {
       "id": 15,
@@ -118,7 +132,8 @@
       "plataforma": "Switch",
       "genero": "RPG",
       "anio": 2021,
-      "portada": "kitty"
+      "portada": "kitty",
+      "imagen": ""
     },
     {
       "id": 17,
@@ -126,7 +141,8 @@
       "plataforma": "Xbox Series",
       "genero": "Acción",
       "anio": 2023,
-      "portada": "neon"
+      "portada": "neon",
+      "imagen": ""
     },
     {
       "id": 18,
@@ -134,7 +150,8 @@
       "plataforma": "N64",
       "genero": "Plataformas",
       "anio": 1998,
-      "portada": "star"
+      "portada": "star",
+      "imagen": ""
     },
     {
       "id": 19,
@@ -142,7 +159,8 @@
       "plataforma": "PS4",
       "genero": "Terror",
       "anio": 2019,
-      "portada": "dungeon"
+      "portada": "dungeon",
+      "imagen": ""
     },
     {
       "id": 20,
@@ -150,7 +168,8 @@
       "plataforma": "PC",
       "genero": "Simulación",
       "anio": 2020,
-      "portada": "star"
+      "portada": "star",
+      "imagen": ""
     },
     {
       "id": 21,
@@ -158,7 +177,8 @@
       "plataforma": "Nintendo DS",
       "genero": "RPG",
       "anio": 2009,
-      "portada": "dungeon"
+      "portada": "dungeon",
+      "imagen": ""
     },
     {
       "id": 22,
@@ -166,7 +186,8 @@
       "plataforma": "GameCube",
       "genero": "Deportes",
       "anio": 2002,
-      "portada": "skate"
+      "portada": "skate",
+      "imagen": ""
     },
     {
       "id": 23,
@@ -174,7 +195,8 @@
       "plataforma": "Switch",
       "genero": "Plataformas",
       "anio": 2022,
-      "portada": "kitty"
+      "portada": "kitty",
+      "imagen": ""
     },
     {
       "id": 24,
@@ -182,7 +204,8 @@
       "plataforma": "PS5",
       "genero": "Lucha",
       "anio": 2026,
-      "portada": "neon"
+      "portada": "neon",
+      "imagen": ""
     },
     {
       "id": 25,
@@ -190,7 +213,8 @@
       "plataforma": "Xbox Series",
       "genero": "Puzle",
       "anio": 2024,
-      "portada": "bubble"
+      "portada": "bubble",
+      "imagen": ""
     },
     {
       "id": 26,
@@ -198,7 +222,8 @@
       "plataforma": "PS4",
       "genero": "Acción",
       "anio": 2017,
-      "portada": "dungeon"
+      "portada": "dungeon",
+      "imagen": ""
     },
     {
       "id": 27,
@@ -206,7 +231,8 @@
       "plataforma": "PC",
       "genero": "Carreras",
       "anio": 1999,
-      "portada": "neon"
+      "portada": "neon",
+      "imagen": ""
     },
     {
       "id": 28,
@@ -214,7 +240,8 @@
       "plataforma": "Switch",
       "genero": "Aventura",
       "anio": 2023,
-      "portada": "star"
+      "portada": "star",
+      "imagen": ""
     },
     {
       "id": 29,
@@ -222,7 +249,8 @@
       "plataforma": "PS5",
       "genero": "Lucha",
       "anio": 2025,
-      "portada": "kitty"
+      "portada": "kitty",
+      "imagen": ""
     },
     {
       "id": 30,
@@ -230,7 +258,17 @@
       "plataforma": "PS2",
       "genero": "Terror",
       "anio": 2005,
-      "portada": "dungeon"
+      "portada": "dungeon",
+      "imagen": ""
+    },
+    {
+      "id": 31,
+      "titulo": "hola",
+      "plataforma": "pss",
+      "genero": "puzzle",
+      "anio": 2021,
+      "portada": "neon",
+      "imagen": ""
     }
   ]
 }

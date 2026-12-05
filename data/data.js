@@ -45,7 +45,8 @@ const JUEGO_ELIMINADO = {
   plataforma: '—',
   genero: '—',
   anio: '—',
-  portada: 'eliminado'
+  portada: 'eliminado',
+  imagen: ''
 };
 
 //funcion que devuelva todos los datos del usuario
@@ -73,6 +74,7 @@ function obtenerUsuario(id) {
     genero: juego.genero,
     anio: juego.anio,
     portada: juego.portada,
+    imagen: juego.imagen,
     formato: copia.formato,
     edicion: copia.edicion,
     conservacion: copia.conservacion,
@@ -168,12 +170,26 @@ function agregarCopia(usuarioId, datos) {
 }
 
 
+// Estilos de portada que existen en el CSS (.portada--neon, .portada--kitty...)
+const PORTADAS = ['neon', 'kitty', 'star', 'bubble', 'dungeon', 'skate'];
+
 // funcion para agregar un nuevo juego a la comunidad
 // Añade un juego a games.json para que cualquier usuario pueda tener copias de él.
-// "datos": titulo, plataforma, genero, anio y portada. Devuelve el juego nuevo,
-// o undefined si ya existe uno con el mismo título en la misma plataforma.
+// "datos": titulo, plataforma, genero, anio, portada e imagen (enlace, opcional).
+// Devuelve el juego nuevo, o undefined si faltan datos o si ya existe uno con
+// el mismo título en la misma plataforma.
 function agregarJuego(datos) {
+  // trim() quita los espacios del principio y el final: "  " no cuenta como título
+  const titulo = (datos.titulo || '').trim();
+  const plataforma = (datos.plataforma || '').trim();
+  const genero = (datos.genero || '').trim();
+  if (!titulo || !plataforma || !genero) {
+    return undefined;
+  }
+
   const contenido = leerJSON(rutaArchivo);
+  datos.titulo = titulo;
+  datos.plataforma = plataforma;
 
   const repetido = contenido.juegos.find(function (juego) {
     return juego.titulo.toLowerCase() === datos.titulo.toLowerCase() &&
@@ -204,9 +220,13 @@ function agregarJuego(datos) {
     id: mayorId + 1,
     titulo: datos.titulo,
     plataforma: datos.plataforma,
-    genero: datos.genero,
+    genero: genero,
     anio: Number(datos.anio),
-    portada: datos.portada
+    // Si el estilo no es uno de los que existen en el CSS, se usa el primero
+    portada: PORTADAS.includes(datos.portada) ? datos.portada : PORTADAS[0],
+    // Solo se guardan enlaces web (http:// o https://); si no, se queda vacío
+    // y la portada se pinta con el estilo de CSS.
+    imagen: /^https?:\/\//.test(datos.imagen || '') ? datos.imagen.trim() : ''
   };
 
   contenido.juegos.push(juegoNuevo);
@@ -287,6 +307,7 @@ module.exports = {
   obtenerJuegosUsuarioPorFecha: obtenerJuegosUsuarioPorFecha,
   agregarCopia: agregarCopia,
   agregarJuego: agregarJuego,
+  PORTADAS: PORTADAS,
   eliminarJuego: eliminarJuego,
   eliminarCopia: eliminarCopia
 };

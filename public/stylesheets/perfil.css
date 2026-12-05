@@ -154,43 +154,6 @@
   gap: 28px;
 }
 
-/* Título centrado y el botón + en la esquina derecha */
-.perfil__coleccion-cabecera {
-  position: relative; /* referencia para colocar el + con position: absolute */
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.perfil__boton-mas {
-  position: absolute;
-  right: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  /* Azul sólido y no el degradado: el + blanco sobre la parte clara no contrasta */
-  background: var(--azul-medio);
-  border: 3px solid var(--blanco);
-  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.35), 0 4px 10px rgba(13, 58, 140, 0.35);
-  font-family: var(--fuente-pixel);
-  font-size: 34px;
-  line-height: 1;
-  color: var(--blanco);
-  text-decoration: none;
-}
-
-.perfil__boton-mas:hover {
-  color: var(--blanco);
-  filter: brightness(1.15);
-}
-
-.perfil__boton-mas:active {
-  transform: translateY(2px);
-}
-
 /* Al saltar a #coleccion-titulo (paginación), que no quede pegado al borde de arriba */
 .perfil__coleccion .titulo-pildora {
   scroll-margin-top: 24px;
@@ -201,19 +164,6 @@
   max-width: 280px;
   text-align: center;
   transform: rotate(-3deg);
-}
-
-/* Móvil: el + deja de ir encima y se coloca al lado del título,
-   para que no lo tape si la pantalla es estrecha */
-@media (max-width: 600px) {
-  .perfil__coleccion-cabecera {
-    flex-wrap: wrap;
-    gap: 12px;
-  }
-
-  .perfil__boton-mas {
-    position: static;
-  }
 }
 
 /* ---------- Nota adhesiva ---------- */

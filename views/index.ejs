@@ -87,6 +87,7 @@
           <li class="juego">
             <a href="/juego/<%= juego.id %>" class="juego__enlace" aria-label="Ver ficha de <%= juego.titulo %>">
               <div class="portada portada--<%= juego.portada %>">
+                <% if (juego.imagen) { %><img class="portada__imagen" src="<%= juego.imagen %>" alt=""><% } %>
                 <span class="portada__plataforma"><%= juego.plataforma %></span>
                 <span class="portada__titulo"><%= juego.titulo %></span>
                 <span class="portada__formato"><%= juego.genero %></span>
@@ -98,6 +99,10 @@
       </ul>
     </div>
 
+    <%# PENDIENTE (sesiones): cambiar este enlace según haya sesión iniciada o no:
+        - SIN sesión: el de ahora → /login "Inicia sesión para ver tu colección completa →"
+        - CON sesión: → /coleccion "Ver catálogo →"
+        (la misma comprobación de sesión que decida si el menú muestra Login o Perfil) %>
     <a href="/login" class="recientes__enlace">Inicia sesión para ver tu colección completa →</a>
   </section>
 

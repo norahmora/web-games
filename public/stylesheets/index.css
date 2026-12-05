@@ -374,6 +374,33 @@
   font-size: 14px;
 }
 
+/* Imagen del juego (campo "imagen" de games.json), si la tiene.
+   Ocupa toda la portada por detrás; los textos quedan encima. */
+.portada {
+  position: relative;
+}
+
+.portada__imagen {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* recorta la imagen para llenar la portada sin deformarla */
+}
+
+.portada__imagen ~ span {
+  position: relative; /* para que los textos queden por encima de la imagen */
+}
+
+/* Sobre una imagen no se sabe qué color hay detrás: el título lleva fondo
+   oscuro para que siempre se lea */
+.portada__imagen ~ .portada__titulo {
+  padding: 4px 8px;
+  background: rgba(0, 0, 0, 0.6);
+  color: var(--blanco);
+  text-shadow: none;
+}
+
 /* Un color por juego (el nombre viene de routes/index.js) */
 .portada--neon {
   background:

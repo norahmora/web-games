@@ -105,8 +105,25 @@ router.get('/coleccion', function (req, res) {
     juegos: paginado.elementos,
     totalJuegos: data.obtenerJuegos().length,
     paginaActual: paginado.paginaActual,
-    totalPaginas: paginado.totalPaginas
+    totalPaginas: paginado.totalPaginas,
+    // Estilos de portada para el desplegable del modal "Añadir juego"
+    portadas: data.PORTADAS
   });
+});
+
+/* Añadir un juego al catálogo (el formulario del modal de /coleccion) */
+// POST porque GUARDA datos en games.json.
+router.post('/agregar-juego', function (req, res) {
+  // req.body: { titulo, plataforma, genero, anio, portada, imagen }
+  var juego = data.agregarJuego(req.body);
+
+  // Si faltan datos o ya existe ese juego en esa plataforma, se reabre el modal.
+  if (!juego) {
+    return res.redirect('/coleccion#nuevo-juego');
+  }
+
+  // Se lleva a la ficha del juego recién creado.
+  res.redirect('/juego/' + juego.id);
 });
 
 /* Perfil del usuario */
