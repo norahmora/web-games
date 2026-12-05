@@ -542,16 +542,23 @@
 }
 
 /* 1. Estilo base de cada elemento de juego dentro de la estantería */
+/* El <li> no se mueve (su fondo es la balda verde): solo sube el enlace con la portada */
 .juego {
-  transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275), z-index 0.25s;
   position: relative;
+}
+
+.juego__enlace {
+  transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
   will-change: transform;
 }
 
-/* 2. Efecto Hover: se agranda considerablemente y se eleva estilo "cartucho/caja retro" */
+/* 2. Efecto Hover: la portada se agranda y se eleva estilo "cartucho/caja retro" */
 .juego:hover {
+  z-index: 10; /* Asegura que la portada sobresalga por encima de las demás */
+}
+
+.juego:hover .juego__enlace {
   transform: scale(1.18) translateY(-10px);
-  z-index: 10; /* Asegura que la tarjeta sobresalga por encima de las demás */
 }
 
 /* 3. Estilo retro para la portada al hacer hover (sombra dura y contraste arcade) */
