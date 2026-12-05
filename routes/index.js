@@ -2,6 +2,36 @@ var express = require('express');
 var router = express.Router();
 var data = require('../data/data');
 
+// Paginación reutilizable (perfil y colección).
+// Recibe la lista completa y lo que llega en la URL (req.query.pagina) y
+// devuelve solo los elementos de esa página, la página actual y el total.
+function paginar(lista, paginaPedida, porPagina) {
+  // Math.ceil redondea hacia arriba: 26 / 12 = 2,16 → 3 páginas.
+  // Math.max(1, ...) para que haya al menos 1 página aunque la lista esté vacía.
+  var totalPaginas = Math.max(1, Math.ceil(lista.length / porPagina));
+
+  // Llega como texto ("2"); parseInt lo pasa a número. Si no hay o no es
+  // un número (?pagina=hola), es la 1.
+  var paginaActual = parseInt(paginaPedida) || 1;
+  // Fuera de rango (?pagina=0 o ?pagina=99): se ajusta a la primera o la última.
+  if (paginaActual < 1) {
+    paginaActual = 1;
+  }
+  if (paginaActual > totalPaginas) {
+    paginaActual = totalPaginas;
+  }
+
+  // slice(inicio, fin) corta el array sin modificarlo (fin no incluido):
+  // página 1 → slice(0, 12), página 2 → slice(12, 24)...
+  var inicio = (paginaActual - 1) * porPagina;
+
+  return {
+    elementos: lista.slice(inicio, inicio + porPagina),
+    paginaActual: paginaActual,
+    totalPaginas: totalPaginas
+  };
+}
+
 
 /* Inicio */
 router.get('/', function (req, res) {
@@ -65,6 +95,20 @@ router.post('/copia/:id/eliminar', function (req, res, next) {
   res.redirect('/perfil#coleccion-titulo');
 });
 
+/* Catálogo completo de juegos (games.json), 12 por página */
+router.get('/coleccion', function (req, res) {
+  var paginado = paginar(data.obtenerJuegos(), req.query.pagina, 12);
+
+  res.render('coleccion', {
+    title: 'Catálogo',
+    pagina: 'coleccion',
+    juegos: paginado.elementos,
+    totalJuegos: data.obtenerJuegos().length,
+    paginaActual: paginado.paginaActual,
+    totalPaginas: paginado.totalPaginas
+  });
+});
+
 /* Perfil del usuario */
 router.get('/perfil', function (req, res, next) {
   // De momento el usuario es el 1 (usuario123) a mano: cuando haya login,
@@ -76,27 +120,7 @@ router.get('/perfil', function (req, res, next) {
   }
 
   // --- Paginación: últimas copias agregadas, 12 por página ---
-  var copias = data.obtenerJuegosUsuarioPorFecha(1);
-  var porPagina = 12;
-  // Math.ceil redondea hacia arriba: 26 copias / 12 = 2,16 → 3 páginas.
-  // Math.max(1, ...) para que haya al menos 1 página aunque no tenga copias.
-  var totalPaginas = Math.max(1, Math.ceil(copias.length / porPagina));
-
-  // La página llega en la URL (/perfil?pagina=2) como texto en req.query.pagina.
-  // parseInt lo pasa a número; si no hay o no es un número (?pagina=hola), es la 1.
-  var paginaActual = parseInt(req.query.pagina) || 1;
-  // Si piden una página fuera de rango (?pagina=0 o ?pagina=99), se ajusta a la primera o la última.
-  if (paginaActual < 1) {
-    paginaActual = 1;
-  }
-  if (paginaActual > totalPaginas) {
-    paginaActual = totalPaginas;
-  }
-
-  // slice(inicio, fin) corta el array sin modificarlo (fin no incluido):
-  // página 1 → slice(0, 12), página 2 → slice(12, 24), página 3 → slice(24, 36).
-  var inicio = (paginaActual - 1) * porPagina;
-  var copiasPagina = copias.slice(inicio, inicio + porPagina);
+  var paginado = paginar(data.obtenerJuegosUsuarioPorFecha(1), req.query.pagina, 12);
 
   // OJO: "pagina" ya se usa para marcar el menú ('perfil'),
   // por eso el número de página va en "paginaActual".
@@ -104,9 +128,9 @@ router.get('/perfil', function (req, res, next) {
     title: 'Mi perfil',
     pagina: 'perfil',
     usuario: usuario,
-    copias: copiasPagina,
-    paginaActual: paginaActual,
-    totalPaginas: totalPaginas,
+    copias: paginado.elementos,
+    paginaActual: paginado.paginaActual,
+    totalPaginas: paginado.totalPaginas,
     // Para el desplegable del modal "Añadir copia", ordenados de la A a la Z
     juegos: data.obtenerJuegos().sort(function (a, b) {
       return a.titulo.localeCompare(b.titulo);

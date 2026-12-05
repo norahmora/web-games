@@ -1,0 +1,36 @@
+/* ==========================================================
+   coleccion.css — catálogo completo de juegos (views/coleccion.ejs)
+   La estantería y las portadas vienen de index.css y la
+   paginación de componentes.css.
+   ========================================================== */
+
+.coleccion {
+  padding-top: 56px;
+  padding-bottom: 96px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* Al saltar a #catalogo-titulo desde la paginación, que no quede pegado arriba */
+.coleccion .titulo-pildora {
+  scroll-margin-top: 24px;
+}
+
+.coleccion__total {
+  margin: -12px 0 0;
+  align-self: center;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: var(--blanco);
+  font-family: var(--fuente-pixel);
+  font-size: 16px;
+  color: var(--texto);
+}
+
+.coleccion__vacio {
+  align-self: center;
+  max-width: 280px;
+  text-align: center;
+  transform: rotate(-3deg);
+}

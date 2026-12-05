@@ -1,0 +1,37 @@
+<%#
+  Botones de paginación reutilizables. Se incluye así:
+    include('partials/paginacion', { url: '/coleccion', ancla: 'catalogo-titulo' })
+  Usa paginaActual y totalPaginas, que manda la ruta.
+  Los enlaces son GET normales a url?pagina=N, y #ancla hace que el navegador
+  baje solo hasta el elemento con ese id al cargar.
+%>
+<% if (totalPaginas > 1) { %>
+  <nav class="paginacion" aria-label="Paginación">
+
+    <% if (paginaActual > 1) { %>
+      <a href="<%= url %>?pagina=<%= paginaActual - 1 %>#<%= ancla %>" class="boton boton--azul">← Anterior</a>
+    <% } else { %>
+      <!-- En la primera página no hay anterior: un span (no un enlace) que no se puede pulsar -->
+      <span class="boton boton--gris paginacion__desactivado" aria-disabled="true">← Anterior</span>
+    <% } %>
+
+    <ul class="paginacion__numeros">
+      <% for (var i = 1; i <= totalPaginas; i++) { %>
+        <li>
+          <% if (i === paginaActual) { %>
+            <span class="paginacion__numero" aria-current="page"><%= i %></span>
+          <% } else { %>
+            <a href="<%= url %>?pagina=<%= i %>#<%= ancla %>" class="paginacion__numero" aria-label="Página <%= i %>"><%= i %></a>
+          <% } %>
+        </li>
+      <% } %>
+    </ul>
+
+    <% if (paginaActual < totalPaginas) { %>
+      <a href="<%= url %>?pagina=<%= paginaActual + 1 %>#<%= ancla %>" class="boton boton--azul">Siguiente →</a>
+    <% } else { %>
+      <span class="boton boton--gris paginacion__desactivado" aria-disabled="true">Siguiente →</span>
+    <% } %>
+
+  </nav>
+<% } %>

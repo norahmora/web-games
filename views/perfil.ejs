@@ -90,39 +90,8 @@
         </ul>
       </div>
 
-      <!-- PAGINACIÓN: enlaces normales (GET) a /perfil?pagina=N
-           #coleccion-titulo: al cargar, el navegador baja solo hasta el h2 con ese id -->
-
-      <% if (totalPaginas > 1) { %>
-        <nav class="paginacion" aria-label="Paginación de la colección">
-
-          <% if (paginaActual > 1) { %>
-            <a href="/perfil?pagina=<%= paginaActual - 1 %>#coleccion-titulo" class="boton boton--azul">← Anterior</a>
-          <% } else { %>
-            <!-- En la primera página no hay anterior: un span (no un enlace) que no se puede pulsar -->
-            <span class="boton boton--gris paginacion__desactivado" aria-disabled="true">← Anterior</span>
-          <% } %>
-
-          <ul class="paginacion__numeros">
-            <% for (var i = 1; i <= totalPaginas; i++) { %>
-              <li>
-                <% if (i === paginaActual) { %>
-                  <span class="paginacion__numero" aria-current="page"><%= i %></span>
-                <% } else { %>
-                  <a href="/perfil?pagina=<%= i %>#coleccion-titulo" class="paginacion__numero" aria-label="Página <%= i %>"><%= i %></a>
-                <% } %>
-              </li>
-            <% } %>
-          </ul>
-
-          <% if (paginaActual < totalPaginas) { %>
-            <a href="/perfil?pagina=<%= paginaActual + 1 %>#coleccion-titulo" class="boton boton--azul">Siguiente →</a>
-          <% } else { %>
-            <span class="boton boton--gris paginacion__desactivado" aria-disabled="true">Siguiente →</span>
-          <% } %>
-
-        </nav>
-      <% } %>
+      <!-- PAGINACIÓN: botones reutilizables (views/partials/paginacion.ejs) -->
+      <%- include('partials/paginacion', { url: '/perfil', ancla: 'coleccion-titulo' }) %>
     <% } %>
   </section>
 

@@ -1,0 +1,35 @@
+<%- include('partials/header') %>
+
+<main class="coleccion contenedor">
+
+  <!-- Sin tilde a propósito: Cloudy no tiene la "á" -->
+  <h1 id="catalogo-titulo" class="titulo-pildora">Catalogo de juegos</h1>
+  <p class="coleccion__total"><%= totalJuegos %> juegos en el catálogo · página <%= paginaActual %> de <%= totalPaginas %></p>
+
+  <% if (juegos.length === 0) { %>
+    <p class="nota coleccion__vacio">Todavía no hay juegos en el catálogo.</p>
+  <% } else { %>
+    <!-- Misma estantería que en Inicio y el perfil (estilos en index.css) -->
+    <div class="estanteria">
+      <ul class="estanteria__lista">
+        <% juegos.forEach(function (juego) { %>
+          <li class="juego">
+            <a href="/juego/<%= juego.id %>" class="juego__enlace" aria-label="Ver ficha de <%= juego.titulo %>">
+              <div class="portada portada--<%= juego.portada %>">
+                <span class="portada__plataforma"><%= juego.plataforma %></span>
+                <span class="portada__titulo"><%= juego.titulo %></span>
+                <span class="portada__formato"><%= juego.genero %></span>
+              </div>
+            </a>
+            <span class="juego__etiqueta"><%= juego.titulo %> · <%= juego.anio %></span>
+          </li>
+        <% }); %>
+      </ul>
+    </div>
+
+    <%- include('partials/paginacion', { url: '/coleccion', ancla: 'catalogo-titulo' }) %>
+  <% } %>
+
+</main>
+
+<%- include('partials/footer') %>
