@@ -70,8 +70,31 @@ router.get('/perfil', function (req, res, next) {
     usuario: usuario,
     copias: copiasPagina,
     paginaActual: paginaActual,
-    totalPaginas: totalPaginas
+    totalPaginas: totalPaginas,
+    // Para el desplegable del modal "Añadir copia", ordenados de la A a la Z
+    juegos: data.obtenerJuegos().sort(function (a, b) {
+      return a.titulo.localeCompare(b.titulo);
+    })
   });
+});
+
+/* Añadir una copia (el formulario del modal del perfil) */
+// POST y no GET porque GUARDA datos en users.json.
+router.post('/agregar-copia', function (req, res) {
+  // req.body trae los campos del formulario por su "name":
+  // { juegoId: '3', formato: 'Físico', edicion: '...', conservacion: '...', horasJugadas: '5' }
+  // Usuario 1 a mano hasta que haya login.
+  var copia = data.agregarCopia(1, req.body);
+
+  // Si no se pudo guardar (el juego no existe), se vuelve a abrir el modal.
+  if (!copia) {
+    return res.redirect('/perfil#nueva-copia');
+  }
+
+  // redirect y no render: si se hiciera render, al pulsar F5 el navegador
+  // volvería a enviar el formulario y crearía la copia dos veces.
+  // La copia nueva es la más reciente, así que sale la primera de la página 1.
+  res.redirect('/perfil#coleccion-titulo');
 });
 
 /* Login */

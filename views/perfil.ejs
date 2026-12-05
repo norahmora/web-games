@@ -62,7 +62,11 @@
 
   <!-- CATÁLOGO DE COPIAS: misma estantería que en Inicio (estilos en index.css) -->
   <section class="perfil__coleccion" aria-labelledby="coleccion-titulo">
-    <h2 id="coleccion-titulo" class="titulo-pildora">Mi coleccion</h2>
+    <div class="perfil__coleccion-cabecera">
+      <h2 id="coleccion-titulo" class="titulo-pildora">Mi coleccion</h2>
+      <!-- Ancla al modal: la URL pasa a /perfil#nueva-copia y el CSS (:target) lo muestra -->
+      <a href="#nueva-copia" class="perfil__boton-mas" aria-label="Añadir una copia a tu colección">+</a>
+    </div>
 
     <% if (usuario.totalCopias === 0) { %>
       <p class="nota perfil__vacio">Todavía no tienes juegos en tu colección.</p>
@@ -121,6 +125,68 @@
       <% } %>
     <% } %>
   </section>
+
+  <!-- MODAL "AÑADIR COPIA": oculto hasta que la URL termina en #nueva-copia (ver .modal:target en componentes.css) -->
+  <div id="nueva-copia" class="modal" role="dialog" aria-labelledby="modal-titulo">
+    <div class="ventana modal__ventana">
+      <div class="ventana__barra">
+        <span id="modal-titulo">nueva_copia.exe</span>
+        <span class="ventana__botones" aria-hidden="true"><span></span><span></span></span>
+      </div>
+
+      <!-- Al enviar: POST a /agregar-copia con cada campo según su "name" -->
+      <form action="/agregar-copia" method="POST" class="ventana__cuerpo modal__form">
+
+        <div class="campo">
+          <label for="copia-juego">Juego</label>
+          <select id="copia-juego" name="juegoId" required>
+            <option value="">Elige un juego…</option>
+            <% juegos.forEach(function (juego) { %>
+              <option value="<%= juego.id %>"><%= juego.titulo %> (<%= juego.plataforma %>)</option>
+            <% }); %>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label for="copia-formato">Formato</label>
+          <select id="copia-formato" name="formato" required>
+            <option value="Físico">Físico</option>
+            <option value="Digital">Digital</option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label for="copia-edicion">Edición</label>
+          <input id="copia-edicion" name="edicion" type="text" value="Estándar" required>
+        </div>
+
+        <div class="campo">
+          <label for="copia-conservacion">Conservación</label>
+          <select id="copia-conservacion" name="conservacion" aria-describedby="copia-conservacion-ayuda">
+            <option value="Precintado">Precintado</option>
+            <option value="Como nuevo">Como nuevo</option>
+            <option value="Bueno" selected>Bueno</option>
+            <option value="Aceptable">Aceptable</option>
+            <option value="Dañado">Dañado</option>
+          </select>
+          <small id="copia-conservacion-ayuda" class="modal__ayuda">Si es digital, se guarda como "No aplica".</small>
+        </div>
+
+        <div class="campo">
+          <label for="copia-horas">Horas jugadas</label>
+          <input id="copia-horas" name="horasJugadas" type="number" min="0" value="0">
+        </div>
+
+        <div class="modal__botones">
+          <!-- Cancelar cambia el # de la URL: el modal deja de ser :target y se oculta.
+               A #coleccion-titulo y no a "#" solo, que subiría arriba del todo. -->
+          <a href="#coleccion-titulo" class="boton boton--gris">Cancelar</a>
+          <button type="submit" class="boton boton--azul">Guardar copia</button>
+        </div>
+
+      </form>
+    </div>
+  </div>
 
 </main>
 

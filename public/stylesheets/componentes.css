@@ -135,6 +135,7 @@
 }
 
 .campo input,
+.campo select,
 .campo textarea {
   min-height: 48px;
   padding: 0 14px;
@@ -154,6 +155,7 @@
 }
 
 .campo input:focus,
+.campo select:focus,
 .campo textarea:focus {
   border-color: var(--azul);
 }
@@ -265,6 +267,51 @@
 
 .paginacion__desactivado:active {
   transform: none; /* que no haga el efecto de pulsado */
+}
+
+/* ---------- Modal solo con CSS ---------- */
+/* Oculto por defecto. Se muestra cuando su id está en la URL tras el #
+   (/perfil#nueva-copia): eso es lo que significa :target. */
+.modal {
+  display: none;
+  position: fixed;   /* encima de toda la página, aunque se haga scroll */
+  inset: 0;          /* top, right, bottom y left a 0: ocupa toda la pantalla */
+  z-index: 100;      /* por encima de todo (las portadas en hover usan 10) */
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(13, 58, 140, 0.45); /* fondo azul semitransparente */
+  overflow-y: auto;
+}
+
+.modal:target {
+  display: flex;
+}
+
+.modal__ventana {
+  width: 460px;
+  max-width: 100%;
+  margin: auto;      /* centrado; si no cabe en altura, se puede hacer scroll */
+  box-shadow: var(--sombra-ventana-grande);
+}
+
+.modal__form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.modal__ayuda {
+  font-size: 13px;
+  color: var(--texto-suave);
+}
+
+.modal__botones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 4px;
 }
 
 /* ---------- Nota adhesiva amarilla ---------- */
