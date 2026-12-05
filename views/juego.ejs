@@ -2,43 +2,61 @@
 
 <main class="ficha contenedor">
 
-  <!-- DATOS DEL JUEGO (games.json) -->
-  <article class="ventana ficha__juego" aria-labelledby="ficha-titulo">
-    <div class="ventana__barra">
-      <span>ficha_juego_<%= juego.id %>.exe</span>
-      <span class="ventana__botones" aria-hidden="true"><span></span><span></span></span>
-    </div>
+  <% if (juego) { %>
+    <!-- DATOS DEL JUEGO (games.json) -->
+    <article class="ventana ficha__juego" aria-labelledby="ficha-titulo">
+      <div class="ventana__barra">
+        <span>ficha_juego_<%= juego.id %>.exe</span>
+        <span class="ventana__botones">
+          <span aria-hidden="true"></span>
+          <!-- La cruz no borra: abre el modal de confirmación (#eliminar-juego, con :target) -->
+          <a href="#eliminar-juego" class="ventana__cerrar" aria-label="Eliminar <%= juego.titulo %> del catálogo">×</a>
+        </span>
+      </div>
 
-    <div class="ventana__cuerpo ficha__cuerpo">
-      <!-- Misma portada que en la estantería de Inicio -->
-      <div class="ficha__portada">
-        <div class="portada portada--<%= juego.portada %>" aria-hidden="true">
-          <span class="portada__plataforma"><%= juego.plataforma %></span>
-          <span class="portada__titulo"><%= juego.titulo %></span>
-          <span class="portada__formato"><%= juego.genero %></span>
+      <div class="ventana__cuerpo ficha__cuerpo">
+        <!-- Misma portada que en la estantería de Inicio -->
+        <div class="ficha__portada">
+          <div class="portada portada--<%= juego.portada %>" aria-hidden="true">
+            <span class="portada__plataforma"><%= juego.plataforma %></span>
+            <span class="portada__titulo"><%= juego.titulo %></span>
+            <span class="portada__formato"><%= juego.genero %></span>
+          </div>
+        </div>
+
+        <div class="ficha__info">
+          <h1 id="ficha-titulo" class="ficha__titulo"><%= juego.titulo %></h1>
+
+          <dl class="ficha__datos">
+            <div class="ficha__dato">
+              <dt>Plataforma</dt>
+              <dd><%= juego.plataforma %></dd>
+            </div>
+            <div class="ficha__dato">
+              <dt>Género</dt>
+              <dd><%= juego.genero %></dd>
+            </div>
+            <div class="ficha__dato">
+              <dt>Año</dt>
+              <dd><%= juego.anio %></dd>
+            </div>
+          </dl>
         </div>
       </div>
-
-      <div class="ficha__info">
-        <h1 id="ficha-titulo" class="ficha__titulo"><%= juego.titulo %></h1>
-
-        <dl class="ficha__datos">
-          <div class="ficha__dato">
-            <dt>Plataforma</dt>
-            <dd><%= juego.plataforma %></dd>
-          </div>
-          <div class="ficha__dato">
-            <dt>Género</dt>
-            <dd><%= juego.genero %></dd>
-          </div>
-          <div class="ficha__dato">
-            <dt>Año</dt>
-            <dd><%= juego.anio %></dd>
-          </div>
-        </dl>
+    </article>
+  <% } else { %>
+    <!-- El juego se eliminó del catálogo, pero el usuario conserva copias suyas -->
+    <article class="ventana ficha__juego" aria-labelledby="ficha-titulo">
+      <div class="ventana__barra">
+        <span>ficha_juego_eliminado.exe</span>
+        <span class="ventana__botones" aria-hidden="true"><span></span><span></span></span>
       </div>
-    </div>
-  </article>
+      <div class="ventana__cuerpo">
+        <h1 id="ficha-titulo" class="ficha__titulo">Juego eliminado</h1>
+        <p>Este juego se ha eliminado del catálogo. Tus copias se conservan, pero ya no tienen los datos del juego.</p>
+      </div>
+    </article>
+  <% } %>
 
   <!-- COPIAS DEL USUARIO DE ESTE JUEGO (users.json) -->
   <section class="ficha__copias" aria-labelledby="copias-titulo">
@@ -50,7 +68,13 @@
       <ul class="ficha__lista">
         <% copias.forEach(function (copia) { %>
           <li class="ventana">
-            <div class="ventana__barra">copia_<%= copia.id %>.dat</div>
+            <div class="ventana__barra">
+              <span>copia_<%= copia.id %>.dat</span>
+              <span class="ventana__botones">
+                <!-- Un modal de confirmación por copia: #eliminar-copia-31, #eliminar-copia-32... -->
+                <a href="#eliminar-copia-<%= copia.id %>" class="ventana__cerrar" aria-label="Eliminar tu copia <%= copia.formato %> (<%= copia.edicion %>)">×</a>
+              </span>
+            </div>
             <dl class="ventana__cuerpo ficha__datos">
               <div class="ficha__dato">
                 <dt>Formato</dt>
@@ -81,6 +105,48 @@
   </section>
 
   <a href="/" class="boton boton--gris ficha__volver">← Volver al inicio</a>
+
+
+  <!-- ===== MODALES DE CONFIRMACIÓN (solo CSS, con :target, como el de "Añadir copia") ===== -->
+
+  <% if (juego) { %>
+    <div id="eliminar-juego" class="modal" role="dialog" aria-labelledby="eliminar-juego-titulo">
+      <div class="ventana modal__ventana">
+        <div class="ventana__barra">
+          <span>eliminar_juego.exe</span>
+          <span class="ventana__botones" aria-hidden="true"><span></span><span></span></span>
+        </div>
+        <!-- POST a /juego/:id/eliminar: el botón rojo es el que borra de verdad -->
+        <form action="/juego/<%= juego.id %>/eliminar" method="POST" class="ventana__cuerpo modal__form">
+          <p id="eliminar-juego-titulo" class="modal__texto">¿Eliminar <strong><%= juego.titulo %></strong> del catálogo?</p>
+          <p class="modal__ayuda">Desaparecerá para todos los usuarios. Las copias que ya existan se conservan, pero sin los datos del juego.</p>
+          <div class="modal__botones">
+            <a href="#ficha-titulo" class="boton boton--gris">Cancelar</a>
+            <button type="submit" class="boton boton--rojo">Eliminar juego</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  <% } %>
+
+  <% copias.forEach(function (copia) { %>
+    <div id="eliminar-copia-<%= copia.id %>" class="modal" role="dialog" aria-labelledby="eliminar-copia-<%= copia.id %>-titulo">
+      <div class="ventana modal__ventana">
+        <div class="ventana__barra">
+          <span>eliminar_copia.exe</span>
+          <span class="ventana__botones" aria-hidden="true"><span></span><span></span></span>
+        </div>
+        <form action="/copia/<%= copia.id %>/eliminar" method="POST" class="ventana__cuerpo modal__form">
+          <p id="eliminar-copia-<%= copia.id %>-titulo" class="modal__texto">¿Eliminar esta copia de tu colección?</p>
+          <p class="modal__ayuda"><%= copia.titulo %> · <%= copia.formato %> · <%= copia.edicion %></p>
+          <div class="modal__botones">
+            <a href="#copias-titulo" class="boton boton--gris">Cancelar</a>
+            <button type="submit" class="boton boton--rojo">Eliminar copia</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  <% }); %>
 
 </main>
 

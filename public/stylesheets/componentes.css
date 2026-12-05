@@ -41,6 +41,39 @@
   background: linear-gradient(#ff8a7a, var(--rojo-cerrar));
 }
 
+/* Botón de cerrar de verdad (un enlace), con el aspecto del rojo de Windows.
+   Rojo sólido y no degradado: la × blanca sobre el rosa claro no contrasta. */
+.ventana__cerrar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 20px;
+  border-radius: 3px;
+  border: 1px solid var(--blanco);
+  background: var(--rojo-cerrar);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.35);
+  font-family: var(--fuente-pixel);
+  font-size: 16px;
+  line-height: 1;
+  color: var(--blanco);
+  text-decoration: none;
+}
+
+/* El botón se ve pequeño, pero esta capa invisible amplía la zona
+   que se puede pulsar hasta 44 px de alto (criterio de accesibilidad) */
+.ventana__cerrar::before {
+  content: "";
+  position: absolute;
+  inset: -12px;
+}
+
+.ventana__cerrar:hover {
+  color: var(--blanco);
+  filter: brightness(1.15);
+}
+
 .ventana__cuerpo {
   margin: 0;
   padding: 20px;
@@ -103,6 +136,19 @@
 .boton--gris:hover {
   color: #1a1a1a;
   filter: brightness(0.97);
+}
+
+/* Para acciones que borran algo. Rojo sólido: blanco sobre --rojo-cerrar = 4,8:1 */
+.boton--rojo {
+  background: var(--rojo-cerrar);
+  border: 2px solid var(--texto);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.35), 0 3px 0 var(--texto);
+  color: var(--blanco);
+}
+
+.boton--rojo:hover {
+  color: var(--blanco);
+  filter: brightness(1.08);
 }
 
 .boton--grande {
@@ -299,6 +345,13 @@
   display: flex;
   flex-direction: column;
   gap: 16px;
+}
+
+.modal__texto {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--texto);
 }
 
 .modal__ayuda {

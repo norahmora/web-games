@@ -143,15 +143,6 @@
           "fechaAgregado": "2026-08-20"
         },
         {
-          "id": 16,
-          "juegoId": 16,
-          "formato": "Físico",
-          "edicion": "Estándar",
-          "conservacion": "Aceptable",
-          "horasJugadas": 66,
-          "fechaAgregado": "2026-08-12"
-        },
-        {
           "id": 17,
           "juegoId": 17,
           "formato": "Digital",

@@ -1,34 +1,236 @@
 {
   "juegos": [
-    { "id": 1, "titulo": "Neon Drift", "plataforma": "PS5", "genero": "Carreras", "anio": 2025, "portada": "neon" },
-    { "id": 2, "titulo": "Kitty Quest", "plataforma": "Switch", "genero": "Aventura", "anio": 2024, "portada": "kitty" },
-    { "id": 3, "titulo": "Star Garden 64", "plataforma": "N64", "genero": "Plataformas", "anio": 1999, "portada": "star" },
-    { "id": 4, "titulo": "Bubble Pop DX", "plataforma": "Game Boy Color", "genero": "Puzle", "anio": 2001, "portada": "bubble" },
-    { "id": 5, "titulo": "Dungeon Mail", "plataforma": "PC", "genero": "RPG", "anio": 2026, "portada": "dungeon" },
-    { "id": 6, "titulo": "Skate Cloud", "plataforma": "Xbox Series", "genero": "Deportes", "anio": 2025, "portada": "skate" },
-    { "id": 7, "titulo": "Moon Bakery", "plataforma": "Switch", "genero": "Simulación", "anio": 2023, "portada": "kitty" },
-    { "id": 8, "titulo": "Robo Rally Turbo", "plataforma": "PS2", "genero": "Carreras", "anio": 2004, "portada": "neon" },
-    { "id": 9, "titulo": "Haunted Arcade", "plataforma": "PC", "genero": "Terror", "anio": 2022, "portada": "dungeon" },
-    { "id": 10, "titulo": "Cosmo Kart", "plataforma": "GameCube", "genero": "Carreras", "anio": 2003, "portada": "star" },
-    { "id": 11, "titulo": "Pocket Farm Life", "plataforma": "Nintendo DS", "genero": "Simulación", "anio": 2008, "portada": "bubble" },
-    { "id": 12, "titulo": "Thunder Fist Arena", "plataforma": "PS4", "genero": "Lucha", "anio": 2018, "portada": "skate" },
-    { "id": 13, "titulo": "Lost Lighthouse", "plataforma": "PS5", "genero": "Aventura", "anio": 2024, "portada": "neon" },
-    { "id": 14, "titulo": "Block Tower Mania", "plataforma": "Game Boy Color", "genero": "Puzle", "anio": 1998, "portada": "bubble" },
-    { "id": 15, "titulo": "Sword of Clouds", "plataforma": "Switch", "genero": "RPG", "anio": 2021, "portada": "kitty" },
-    { "id": 16, "titulo": "Goal Rush 2002", "plataforma": "PS2", "genero": "Deportes", "anio": 2002, "portada": "skate" },
-    { "id": 17, "titulo": "Byte Ninja", "plataforma": "Xbox Series", "genero": "Acción", "anio": 2023, "portada": "neon" },
-    { "id": 18, "titulo": "Jelly Jump", "plataforma": "N64", "genero": "Plataformas", "anio": 1998, "portada": "star" },
-    { "id": 19, "titulo": "Midnight Motel", "plataforma": "PS4", "genero": "Terror", "anio": 2019, "portada": "dungeon" },
-    { "id": 20, "titulo": "Tiny Planet Tycoon", "plataforma": "PC", "genero": "Simulación", "anio": 2020, "portada": "star" },
-    { "id": 21, "titulo": "Pixel Knights", "plataforma": "Nintendo DS", "genero": "RPG", "anio": 2009, "portada": "dungeon" },
-    { "id": 22, "titulo": "Sky Surfers", "plataforma": "GameCube", "genero": "Deportes", "anio": 2002, "portada": "skate" },
-    { "id": 23, "titulo": "Candy Castle", "plataforma": "Switch", "genero": "Plataformas", "anio": 2022, "portada": "kitty" },
-    { "id": 24, "titulo": "Iron Pixel Brawl", "plataforma": "PS5", "genero": "Lucha", "anio": 2026, "portada": "neon" },
-    { "id": 25, "titulo": "Orbit Gardeners", "plataforma": "Xbox Series", "genero": "Puzle", "anio": 2024, "portada": "bubble" },
-    { "id": 26, "titulo": "Echo Valley", "plataforma": "PS4", "genero": "Acción", "anio": 2017, "portada": "dungeon" },
-    { "id": 27, "titulo": "Retro Racer 99", "plataforma": "PC", "genero": "Carreras", "anio": 1999, "portada": "neon" },
-    { "id": 28, "titulo": "Glow Worm Galaxy", "plataforma": "Switch", "genero": "Aventura", "anio": 2023, "portada": "star" },
-    { "id": 29, "titulo": "Bento Battle", "plataforma": "PS5", "genero": "Lucha", "anio": 2025, "portada": "kitty" },
-    { "id": 30, "titulo": "Fog Harbor", "plataforma": "PS2", "genero": "Terror", "anio": 2005, "portada": "dungeon" }
+    {
+      "id": 1,
+      "titulo": "Neon Drift",
+      "plataforma": "PS5",
+      "genero": "Carreras",
+      "anio": 2025,
+      "portada": "neon"
+    },
+    {
+      "id": 2,
+      "titulo": "Kitty Quest",
+      "plataforma": "Switch",
+      "genero": "Aventura",
+      "anio": 2024,
+      "portada": "kitty"
+    },
+    {
+      "id": 3,
+      "titulo": "Star Garden 64",
+      "plataforma": "N64",
+      "genero": "Plataformas",
+      "anio": 1999,
+      "portada": "star"
+    },
+    {
+      "id": 4,
+      "titulo": "Bubble Pop DX",
+      "plataforma": "Game Boy Color",
+      "genero": "Puzle",
+      "anio": 2001,
+      "portada": "bubble"
+    },
+    {
+      "id": 5,
+      "titulo": "Dungeon Mail",
+      "plataforma": "PC",
+      "genero": "RPG",
+      "anio": 2026,
+      "portada": "dungeon"
+    },
+    {
+      "id": 6,
+      "titulo": "Skate Cloud",
+      "plataforma": "Xbox Series",
+      "genero": "Deportes",
+      "anio": 2025,
+      "portada": "skate"
+    },
+    {
+      "id": 7,
+      "titulo": "Moon Bakery",
+      "plataforma": "Switch",
+      "genero": "Simulación",
+      "anio": 2023,
+      "portada": "kitty"
+    },
+    {
+      "id": 8,
+      "titulo": "Robo Rally Turbo",
+      "plataforma": "PS2",
+      "genero": "Carreras",
+      "anio": 2004,
+      "portada": "neon"
+    },
+    {
+      "id": 9,
+      "titulo": "Haunted Arcade",
+      "plataforma": "PC",
+      "genero": "Terror",
+      "anio": 2022,
+      "portada": "dungeon"
+    },
+    {
+      "id": 10,
+      "titulo": "Cosmo Kart",
+      "plataforma": "GameCube",
+      "genero": "Carreras",
+      "anio": 2003,
+      "portada": "star"
+    },
+    {
+      "id": 11,
+      "titulo": "Pocket Farm Life",
+      "plataforma": "Nintendo DS",
+      "genero": "Simulación",
+      "anio": 2008,
+      "portada": "bubble"
+    },
+    {
+      "id": 12,
+      "titulo": "Thunder Fist Arena",
+      "plataforma": "PS4",
+      "genero": "Lucha",
+      "anio": 2018,
+      "portada": "skate"
+    },
+    {
+      "id": 13,
+      "titulo": "Lost Lighthouse",
+      "plataforma": "PS5",
+      "genero": "Aventura",
+      "anio": 2024,
+      "portada": "neon"
+    },
+    {
+      "id": 14,
+      "titulo": "Block Tower Mania",
+      "plataforma": "Game Boy Color",
+      "genero": "Puzle",
+      "anio": 1998,
+      "portada": "bubble"
+    },
+    {
+      "id": 15,
+      "titulo": "Sword of Clouds",
+      "plataforma": "Switch",
+      "genero": "RPG",
+      "anio": 2021,
+      "portada": "kitty"
+    },
+    {
+      "id": 17,
+      "titulo": "Byte Ninja",
+      "plataforma": "Xbox Series",
+      "genero": "Acción",
+      "anio": 2023,
+      "portada": "neon"
+    },
+    {
+      "id": 18,
+      "titulo": "Jelly Jump",
+      "plataforma": "N64",
+      "genero": "Plataformas",
+      "anio": 1998,
+      "portada": "star"
+    },
+    {
+      "id": 19,
+      "titulo": "Midnight Motel",
+      "plataforma": "PS4",
+      "genero": "Terror",
+      "anio": 2019,
+      "portada": "dungeon"
+    },
+    {
+      "id": 20,
+      "titulo": "Tiny Planet Tycoon",
+      "plataforma": "PC",
+      "genero": "Simulación",
+      "anio": 2020,
+      "portada": "star"
+    },
+    {
+      "id": 21,
+      "titulo": "Pixel Knights",
+      "plataforma": "Nintendo DS",
+      "genero": "RPG",
+      "anio": 2009,
+      "portada": "dungeon"
+    },
+    {
+      "id": 22,
+      "titulo": "Sky Surfers",
+      "plataforma": "GameCube",
+      "genero": "Deportes",
+      "anio": 2002,
+      "portada": "skate"
+    },
+    {
+      "id": 23,
+      "titulo": "Candy Castle",
+      "plataforma": "Switch",
+      "genero": "Plataformas",
+      "anio": 2022,
+      "portada": "kitty"
+    },
+    {
+      "id": 24,
+      "titulo": "Iron Pixel Brawl",
+      "plataforma": "PS5",
+      "genero": "Lucha",
+      "anio": 2026,
+      "portada": "neon"
+    },
+    {
+      "id": 25,
+      "titulo": "Orbit Gardeners",
+      "plataforma": "Xbox Series",
+      "genero": "Puzle",
+      "anio": 2024,
+      "portada": "bubble"
+    },
+    {
+      "id": 26,
+      "titulo": "Echo Valley",
+      "plataforma": "PS4",
+      "genero": "Acción",
+      "anio": 2017,
+      "portada": "dungeon"
+    },
+    {
+      "id": 27,
+      "titulo": "Retro Racer 99",
+      "plataforma": "PC",
+      "genero": "Carreras",
+      "anio": 1999,
+      "portada": "neon"
+    },
+    {
+      "id": 28,
+      "titulo": "Glow Worm Galaxy",
+      "plataforma": "Switch",
+      "genero": "Aventura",
+      "anio": 2023,
+      "portada": "star"
+    },
+    {
+      "id": 29,
+      "titulo": "Bento Battle",
+      "plataforma": "PS5",
+      "genero": "Lucha",
+      "anio": 2025,
+      "portada": "kitty"
+    },
+    {
+      "id": 30,
+      "titulo": "Fog Harbor",
+      "plataforma": "PS2",
+      "genero": "Terror",
+      "anio": 2005,
+      "portada": "dungeon"
+    }
   ]
 }

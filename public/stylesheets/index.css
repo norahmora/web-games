@@ -417,6 +417,13 @@
   color: var(--azul-oscuro);
 }
 
+/* Copia de un juego que se ha eliminado del catálogo (data.js → JUEGO_ELIMINADO) */
+.portada--eliminado {
+  background: var(--brillo-gris);
+  border-style: dashed;
+  color: var(--texto-suave);
+}
+
 .recientes__enlace {
   padding: 6px 16px;
   border-radius: 8px;

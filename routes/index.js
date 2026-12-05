@@ -14,19 +14,55 @@ router.get('/', function (req, res) {
 router.get('/juego/:id', function (req, res, next) {
   var juego = data.obtenerJuegoPorId(req.params.id);
 
-  // Si no existe (/juego/999 o /juego/hola), next() pasa la petición al
-  // siguiente manejador; como ninguna otra ruta coincide, acaba en el
-  // "Not Found" que ya tiene app.js.
-  if (!juego) {
-    return next();
-  }
-
   // Las copias que tiene el usuario de este juego, para mostrarlas debajo.
   // De momento el usuario es el 1 (usuario123) a mano: cuando haya login,
   // se cambiará por el id del usuario que ha iniciado sesión.
   var copias = data.obtenerCopiasDeJuego(1, req.params.id);
 
-  res.render('juego', { title: juego.titulo, pagina: 'juego', juego: juego, copias: copias });
+  // Si no existe el juego NI tienes copias suyas (/juego/999 o /juego/hola),
+  // next() pasa la petición al siguiente manejador; como ninguna otra ruta
+  // coincide, acaba en el "Not Found" que ya tiene app.js.
+  // Si el juego se eliminó pero conservas copias, la ficha se sigue mostrando
+  // (con juego = null) para que puedas verlas o eliminarlas.
+  if (!juego && copias.length === 0) {
+    return next();
+  }
+
+  res.render('juego', {
+    title: juego ? juego.titulo : 'Juego eliminado',
+    pagina: 'juego',
+    juego: juego || null,
+    copias: copias
+  });
+});
+
+/* Eliminar un juego del catálogo */
+// POST y no DELETE: un <form> de HTML solo sabe enviar GET o POST.
+// PENDIENTE (roles): comprobar aquí que el usuario de la sesión es admin.
+router.post('/juego/:id/eliminar', function (req, res, next) {
+  var eliminado = data.eliminarJuego(req.params.id);
+  if (!eliminado) {
+    return next();
+  }
+  // El juego ya no existe: se vuelve a Inicio.
+  res.redirect('/');
+});
+
+/* Eliminar una copia de tu colección */
+router.post('/copia/:id/eliminar', function (req, res, next) {
+  // Usuario 1 a mano hasta que haya login: solo puede borrar SUS copias.
+  var eliminada = data.eliminarCopia(1, req.params.id);
+  if (!eliminada) {
+    return next();
+  }
+
+  // Se vuelve a la ficha del juego si todavía existe (o si te quedan copias
+  // suyas); si no, esa ficha daría 404, así que se vuelve al perfil.
+  var juegoId = eliminada.juegoId;
+  if (data.obtenerJuegoPorId(juegoId) || data.obtenerCopiasDeJuego(1, juegoId).length > 0) {
+    return res.redirect('/juego/' + juegoId + '#copias-titulo');
+  }
+  res.redirect('/perfil#coleccion-titulo');
 });
 
 /* Perfil del usuario */

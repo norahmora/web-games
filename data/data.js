@@ -38,6 +38,16 @@ function obtenerJuegoPorId(id) {
   });
 }
 
+// Datos que se usan en lugar de los del juego cuando una copia apunta a un
+// juego que se ha eliminado del catálogo (la copia se conserva, el juego no).
+const JUEGO_ELIMINADO = {
+  titulo: 'Juego eliminado',
+  plataforma: '—',
+  genero: '—',
+  anio: '—',
+  portada: 'eliminado'
+};
+
 //funcion que devuelva todos los datos del usuario
 //es lo que devuelve cuando entras en perfil de usuario
 function obtenerUsuario(id) {
@@ -51,10 +61,13 @@ function obtenerUsuario(id) {
   // (título, plataforma, género...) para que la vista los tenga a mano.
   // Es como un JOIN entre las dos "tablas".
   const copias = usuario.copias.map(function (copia) {
-  const juego = obtenerJuegoPorId(copia.juegoId);
+  // Si el juego ya no existe, find devuelve undefined y juego.titulo daría
+  // error: con || se usan los datos de JUEGO_ELIMINADO en su lugar.
+  const juego = obtenerJuegoPorId(copia.juegoId) || JUEGO_ELIMINADO;
   return {
     id: copia.id,
     juegoId: copia.juegoId,
+    juegoEliminado: juego === JUEGO_ELIMINADO,
     titulo: juego.titulo,
     plataforma: juego.plataforma,
     genero: juego.genero,
@@ -176,6 +189,16 @@ function agregarJuego(datos) {
       mayorId = juego.id;
     }
   }
+  // También se miran los juegoId de las copias: si se elimina el juego 30 y
+  // alguien conserva una copia suya, el siguiente juego nuevo no puede volver
+  // a ser el 30, o esa copia pasaría a "ser" de un juego que no es el suyo.
+  for (const u of leerJSON(rutaUsuarios).usuarios) {
+    for (const copia of u.copias) {
+      if (copia.juegoId > mayorId) {
+        mayorId = copia.juegoId;
+      }
+    }
+  }
 
   const juegoNuevo = {
     id: mayorId + 1,
@@ -189,6 +212,59 @@ function agregarJuego(datos) {
   contenido.juegos.push(juegoNuevo);
   guardarJSON(rutaArchivo, contenido);
   return juegoNuevo;
+}
+
+
+// funcion para eliminar un juego del catálogo (games.json)
+// PENDIENTE (roles): cuando haya sesiones, solo un usuario con rol "admin"
+// debería poder hacerlo, porque el juego desaparece para TODOS los usuarios.
+// Por ahora lo puede hacer cualquiera.
+// Las copias de los usuarios NO se borran: se quedan en users.json con su
+// juegoId, y obtenerUsuario las muestra como "Juego eliminado".
+// Devuelve el juego eliminado, o undefined si no existía.
+function eliminarJuego(id) {
+  const contenido = leerJSON(rutaArchivo);
+
+  // findIndex devuelve la posición en el array, o -1 si no lo encuentra
+  // (como indexOf en Java, pero con una condición).
+  const posicion = contenido.juegos.findIndex(function (juego) {
+    return juego.id === Number(id);
+  });
+  if (posicion === -1) {
+    return undefined;
+  }
+
+  // splice(posicion, 1) quita 1 elemento a partir de esa posición y lo
+  // devuelve dentro de un array; [0] es ese elemento.
+  const eliminado = contenido.juegos.splice(posicion, 1)[0];
+  guardarJSON(rutaArchivo, contenido);
+  return eliminado;
+}
+
+
+// funcion para eliminar una copia de la colección de un usuario (users.json)
+// Solo busca entre las copias de ESE usuario: así nadie puede borrar copias
+// de otro aunque cambie el número en la URL.
+// Devuelve la copia eliminada, o undefined si no existía o no era suya.
+function eliminarCopia(usuarioId, copiaId) {
+  const contenido = leerJSON(rutaUsuarios);
+  const usuario = contenido.usuarios.find(function (u) {
+    return u.id === Number(usuarioId);
+  });
+  if (!usuario) {
+    return undefined;
+  }
+
+  const posicion = usuario.copias.findIndex(function (copia) {
+    return copia.id === Number(copiaId);
+  });
+  if (posicion === -1) {
+    return undefined;
+  }
+
+  const eliminada = usuario.copias.splice(posicion, 1)[0];
+  guardarJSON(rutaUsuarios, contenido);
+  return eliminada;
 }
 
 
@@ -210,5 +286,7 @@ module.exports = {
   obtenerCopiasDeJuego: obtenerCopiasDeJuego,
   obtenerJuegosUsuarioPorFecha: obtenerJuegosUsuarioPorFecha,
   agregarCopia: agregarCopia,
-  agregarJuego: agregarJuego
+  agregarJuego: agregarJuego,
+  eliminarJuego: eliminarJuego,
+  eliminarCopia: eliminarCopia
 };
