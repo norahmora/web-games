@@ -1,0 +1,196 @@
+// Acceso a los datos de los videojuegos (data/games.json) y de los usuarios (data/users.json)
+
+// fs: módulo de Node para leer archivos
+const fs = require('fs');
+// path: módulo de Node para construir rutas de archivos
+const path = require('path');
+
+// Ruta absoluta al archivo JSON.
+// __dirname es la carpeta donde está este archivo (data), así la ruta
+// funciona se arranque el servidor desde donde se arranque.
+const rutaArchivo = path.join(__dirname, 'games.json');
+// Igual para el archivo de usuarios (credenciales + copias de cada uno)
+const rutaUsuarios = path.join(__dirname, 'users.json');
+
+// Lee un archivo JSON y lo convierte en objeto de JavaScript.
+// Se lee en cada llamada (y no una sola vez con require) para que, si se
+// cambia el JSON, el cambio se vea sin reiniciar el servidor.
+function leerJSON(ruta) {
+  const texto = fs.readFileSync(ruta, 'utf8');
+  return JSON.parse(texto);
+}
+
+
+// función que devuelve el listado de películas con metadatos completos (título, género, año, descripción, director, etc.).
+// es lo que se verá cuando le des a ver todos los juegos en el route /juegos
+function obtenerJuegos() {
+  return leerJSON(rutaArchivo).juegos;
+}
+
+// función que devuelve un juego por id
+//cuando en el catalogo hagas clic en uno de los juegos route /juego/id
+function obtenerJuegoPorId(id) {
+  // Lo que llega de la URL (req.params.id) es un texto ("3"), y en el JSON
+  // el id es un número (3). Con === no serían iguales, por eso Number(id).
+  // Si no existe, find devuelve undefined: la ruta debería responder 404.
+  return obtenerJuegos().find(function (juego) {
+    return juego.id === Number(id);
+  });
+}
+
+//funcion que devuelva todos los datos del usuario
+//es lo que devuelve cuando entras en perfil de usuario
+function obtenerUsuario(id) {
+  const usuario = leerJSON(rutaUsuarios).usuarios.find(function (u) {
+    return u.id === Number(id);
+  });
+  if (!usuario) {
+    return undefined;
+  }
+  // Cada copia solo guarda juegoId: se le añaden los datos del juego
+  // (título, plataforma, género...) para que la vista los tenga a mano.
+  // Es como un JOIN entre las dos "tablas".
+  const copias = usuario.copias.map(function (copia) {
+  const juego = obtenerJuegoPorId(copia.juegoId);
+  return {
+    id: copia.id,
+    juegoId: copia.juegoId,
+    titulo: juego.titulo,
+    plataforma: juego.plataforma,
+    genero: juego.genero,
+    anio: juego.anio,
+    portada: juego.portada,
+    formato: copia.formato,
+    edicion: copia.edicion,
+    conservacion: copia.conservacion,
+    horasJugadas: copia.horasJugadas,
+    fechaAgregado: copia.fechaAgregado
+  };
+});
+
+  return {
+    id: usuario.id,
+    usuario: usuario.usuario,
+    nombre: usuario.nombre,
+    correo: usuario.correo,
+    totalCopias: copias.length,
+    copias: copias
+  };
+}
+
+// funcion que devuelva los juegos del usuario por fecha
+// De la más reciente a la más antigua: sirve para "Agregados recientemente"
+// (en la ruta se pueden coger solo las primeras con .slice(0, 6)).
+function obtenerJuegosUsuarioPorFecha(usuarioId) {
+  const usuario = obtenerUsuario(usuarioId);
+  if (!usuario) {
+    return [];
+  }
+  // sort ordena el array comparando de dos en dos (como un Comparator de Java).
+  // Las fechas están en formato "AAAA-MM-DD", así que se pueden comparar como
+  // texto: "2026-11-28" va después que "2026-09-12".
+  // b con a (y no a con b) para que el orden sea descendente.
+  return usuario.copias.sort(function (a, b) {
+    return b.fechaAgregado.localeCompare(a.fechaAgregado);
+  });
+}
+
+
+// funcion para guardar una nueva versión del juego en su perfil (de los ya existentes)
+// Añade una copia de un juego que ya está en games.json al usuario.
+// "datos" es lo que llega del formulario (req.body): juegoId, formato, edicion,
+// conservacion y horasJugadas. Devuelve la copia nueva, o undefined si el
+// usuario o el juego no existen.
+function agregarCopia(usuarioId, datos) {
+  const contenido = leerJSON(rutaUsuarios);
+  const usuario = contenido.usuarios.find(function (u) {
+    return u.id === Number(usuarioId);
+  });
+  if (!usuario || !obtenerJuegoPorId(datos.juegoId)) {
+    return undefined;
+  }
+  // El id de la copia tiene que ser único entre TODOS los usuarios (la ficha
+  // se abre por id de copia), así que se busca el mayor y se le suma 1.
+  let mayorId = 0;
+  for (const u of contenido.usuarios) {
+    for (const copia of u.copias) {
+      if (copia.id > mayorId) {
+        mayorId = copia.id;
+      }
+    }
+  }
+
+  // Lo que llega de un formulario siempre es texto: los números se convierten.
+  const copiaNueva = {
+    id: mayorId + 1,
+    juegoId: Number(datos.juegoId),
+    formato: datos.formato,
+    edicion: datos.edicion,
+    conservacion: datos.formato === 'Digital' ? 'No aplica' : datos.conservacion,
+    horasJugadas: Number(datos.horasJugadas) || 0,
+    // Fecha de hoy en formato "AAAA-MM-DD"
+    fechaAgregado: new Date().toISOString().slice(0, 10)
+  };
+
+  usuario.copias.push(copiaNueva);
+  guardarJSON(rutaUsuarios, contenido);
+  return copiaNueva;
+}
+
+
+// funcion para agregar un nuevo juego a la comunidad
+// Añade un juego a games.json para que cualquier usuario pueda tener copias de él.
+// "datos": titulo, plataforma, genero, anio y portada. Devuelve el juego nuevo,
+// o undefined si ya existe uno con el mismo título en la misma plataforma.
+function agregarJuego(datos) {
+  const contenido = leerJSON(rutaArchivo);
+
+  const repetido = contenido.juegos.find(function (juego) {
+    return juego.titulo.toLowerCase() === datos.titulo.toLowerCase() &&
+      juego.plataforma === datos.plataforma;
+  });
+  if (repetido) {
+    return undefined;
+  }
+
+  let mayorId = 0;
+  for (const juego of contenido.juegos) {
+    if (juego.id > mayorId) {
+      mayorId = juego.id;
+    }
+  }
+
+  const juegoNuevo = {
+    id: mayorId + 1,
+    titulo: datos.titulo,
+    plataforma: datos.plataforma,
+    genero: datos.genero,
+    anio: Number(datos.anio),
+    portada: datos.portada
+  };
+
+  contenido.juegos.push(juegoNuevo);
+  guardarJSON(rutaArchivo, contenido);
+  return juegoNuevo;
+}
+
+
+// Escribe el objeto en el archivo JSON (lo contrario que leerJSON).
+// JSON.stringify(datos, null, 2): el 2 son los espacios de sangría, para que
+// el archivo siga siendo legible.
+function guardarJSON(ruta, datos) {
+  fs.writeFileSync(ruta, JSON.stringify(datos, null, 2), 'utf8');
+}
+
+
+// Se exportan las funciones para usarlas en routes/index.js con:
+//   const data = require('../data/data');
+//   data.obtenerJuegos(), data.obtenerJuegoPorId(req.params.id), data.obtenerUsuario(1)...
+module.exports = {
+  obtenerJuegos: obtenerJuegos,
+  obtenerJuegoPorId: obtenerJuegoPorId,
+  obtenerUsuario: obtenerUsuario,
+  obtenerJuegosUsuarioPorFecha: obtenerJuegosUsuarioPorFecha,
+  agregarCopia: agregarCopia,
+  agregarJuego: agregarJuego
+};

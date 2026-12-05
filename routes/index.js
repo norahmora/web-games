@@ -1,20 +1,11 @@
 var express = require('express');
 var router = express.Router();
+var data = require('../data/data');
 
-// Juegos de ejemplo
-
-var juegosRecientes = [
-  { titulo: 'Neon Drift', plataforma: 'PS5', formato: 'Físico', anio: 2025, portada: 'neon' },
-  { titulo: 'Kitty Quest', plataforma: 'Switch', formato: 'Físico', anio: 2024, portada: 'kitty' },
-  { titulo: 'Star Garden 64', plataforma: 'N64', formato: 'Físico', anio: 1999, portada: 'star' },
-  { titulo: 'Bubble Pop DX', plataforma: 'Game Boy Color', formato: 'Físico', anio: 2001, portada: 'bubble' },
-  { titulo: 'Dungeon Mail', plataforma: 'PC', formato: 'Digital', anio: 2026, portada: 'dungeon' },
-  { titulo: 'Skate Cloud', plataforma: 'Xbox Series', formato: 'Digital', anio: 2025, portada: 'skate' }
-];
 
 /* Inicio */
 router.get('/', function (req, res) {
-  res.render('index', { title: 'Inicio', pagina: 'inicio', juegos: juegosRecientes });
+  res.render('index', { title: 'Inicio', pagina: 'inicio', juegos: data.obtenerJuegos().slice(0, 6) });
 });
 
 /* Login */
