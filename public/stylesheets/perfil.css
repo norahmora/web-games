@@ -1,0 +1,174 @@
+/* ==========================================================
+   perfil.css — perfil del usuario (views/perfil.ejs)
+   ========================================================== */
+
+.perfil {
+  padding-top: 56px;
+  padding-bottom: 96px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 40px;
+}
+
+.perfil__ventana {
+  flex: 0 1 560px;
+  min-width: 0;
+  box-shadow: var(--sombra-ventana-grande);
+}
+
+.perfil__cuerpo {
+  padding: 28px 30px 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* ---------- Cabecera: avatar + título ---------- */
+.perfil__cabecera {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.perfil__avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: linear-gradient(#e9f3ff, var(--azul-palido));
+  border: 2px solid var(--azul-borde);
+}
+
+.perfil__titulo {
+  margin: 0 0 4px;
+  font-family: var(--fuente-titulo);
+  font-weight: 400;
+  font-size: 34px;
+  line-height: 1.05;
+  color: var(--azul-oscuro);
+}
+
+.perfil__usuario {
+  margin: 0;
+  font-family: var(--fuente-pixel);
+  font-size: 17px;
+  color: var(--texto-suave);
+}
+
+/* ---------- Datos: una fila por pareja nombre / valor ---------- */
+.perfil__datos {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.perfil__dato {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap; /* el correo puede ser largo en móvil */
+  gap: 4px 16px;
+  padding: 10px 0;
+  border-bottom: 2px dashed var(--azul-palido);
+}
+
+.perfil__dato:last-child {
+  border-bottom: none;
+}
+
+.perfil__dato dt {
+  font-family: var(--fuente-pixel);
+  font-size: 17px;
+  color: var(--texto-suave);
+}
+
+.perfil__dato dd {
+  margin: 0;
+  font-family: var(--fuente-pixel);
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--texto);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Contadores ---------- */
+.perfil__contadores {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 12px;
+}
+
+.perfil__contador {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 12px;
+  border-radius: 8px;
+  border: 2px solid var(--azul-borde);
+  background: var(--brillo-placa);
+}
+
+/* Azul sólido y no el degradado --brillo-azul: la parte clara del degradado
+   con texto blanco da un contraste de 2,2:1 (mínimo 4,5:1); con --azul-medio, 7,5:1 */
+.perfil__contador--total {
+  background: var(--azul-medio);
+  border-color: var(--azul-oscuro);
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.35);
+}
+
+.perfil__numero {
+  font-family: var(--fuente-pixel);
+  font-weight: 700;
+  font-size: 34px;
+  line-height: 1;
+  color: var(--azul-oscuro);
+}
+
+.perfil__etiqueta {
+  font-family: var(--fuente-pixel);
+  font-size: 15px;
+  color: var(--texto);
+}
+
+/* En el contador azul el texto va en blanco para que contraste */
+.perfil__contador--total .perfil__numero,
+.perfil__contador--total .perfil__etiqueta {
+  color: var(--blanco);
+}
+
+/* ---------- Catálogo de copias ---------- */
+/* Ocupa todo el ancho (100%) para bajar a su propia fila
+   debajo de la ventana y la nota */
+.perfil__coleccion {
+  flex: 1 1 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* Al saltar a #coleccion-titulo (paginación), que no quede pegado al borde de arriba */
+.perfil__coleccion .titulo-pildora {
+  scroll-margin-top: 24px;
+}
+
+.perfil__vacio {
+  align-self: center;
+  max-width: 280px;
+  text-align: center;
+  transform: rotate(-3deg);
+}
+
+/* ---------- Nota adhesiva ---------- */
+.perfil__nota {
+  flex: 0 0 220px;
+  margin-top: 20px;
+  transform: rotate(-4deg);
+}

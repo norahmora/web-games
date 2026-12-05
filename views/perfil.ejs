@@ -1,0 +1,127 @@
+<%- include('partials/header') %>
+
+<%
+  // Cuántas copias son físicas y cuántas digitales (filter = stream().filter() de Java)
+  var fisicas = usuario.copias.filter(function (copia) { return copia.formato === 'Físico'; }).length;
+  var digitales = usuario.copias.filter(function (copia) { return copia.formato === 'Digital'; }).length;
+%>
+
+<main class="perfil contenedor">
+
+  <article class="ventana perfil__ventana" aria-labelledby="perfil-titulo">
+    <div class="ventana__barra">
+      <span>perfil_usuario.exe</span>
+      <span class="ventana__botones" aria-hidden="true"><span></span><span></span></span>
+    </div>
+
+    <div class="ventana__cuerpo perfil__cuerpo">
+      <div class="perfil__cabecera">
+        <span class="perfil__avatar" aria-hidden="true">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#1f5fd1" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+        </span>
+        <div>
+          <h1 id="perfil-titulo" class="perfil__titulo">Mi perfil</h1>
+          <p class="perfil__usuario">@<%= usuario.usuario %></p>
+        </div>
+      </div>
+
+      <dl class="perfil__datos">
+        <div class="perfil__dato">
+          <dt>Usuario</dt>
+          <dd><%= usuario.usuario %></dd>
+        </div>
+        <div class="perfil__dato">
+          <dt>Nombre</dt>
+          <dd><%= usuario.nombre %></dd>
+        </div>
+        <div class="perfil__dato">
+          <dt>Correo</dt>
+          <dd><%= usuario.correo %></dd>
+        </div>
+      </dl>
+
+      <!-- Contadores de la colección -->
+      <ul class="perfil__contadores">
+        <li class="perfil__contador perfil__contador--total">
+          <span class="perfil__numero"><%= usuario.totalCopias %></span>
+          <span class="perfil__etiqueta">copias en total</span>
+        </li>
+        <li class="perfil__contador">
+          <span class="perfil__numero"><%= fisicas %></span>
+          <span class="perfil__etiqueta">físicas</span>
+        </li>
+        <li class="perfil__contador">
+          <span class="perfil__numero"><%= digitales %></span>
+          <span class="perfil__etiqueta">digitales</span>
+        </li>
+      </ul>
+    </div>
+  </article>
+
+  <p class="nota perfil__nota" aria-hidden="true">¡<%= usuario.totalCopias %> juegos en tu shelf!</p>
+
+  <!-- CATÁLOGO DE COPIAS: misma estantería que en Inicio (estilos en index.css) -->
+  <section class="perfil__coleccion" aria-labelledby="coleccion-titulo">
+    <h2 id="coleccion-titulo" class="titulo-pildora">Mi coleccion</h2>
+
+    <% if (usuario.totalCopias === 0) { %>
+      <p class="nota perfil__vacio">Todavía no tienes juegos en tu colección.</p>
+    <% } else { %>
+      <!-- "copias" son solo las de esta página (12 como máximo), ordenadas de la más reciente a la más antigua -->
+      <div class="estanteria">
+        <ul class="estanteria__lista">
+          <% copias.forEach(function (copia) { %>
+            <li class="juego">
+              <!-- juegoId y no id: la ficha /juego/:id busca por id de JUEGO -->
+              <a href="/juego/<%= copia.juegoId %>" class="juego__enlace" aria-label="Ver ficha de <%= copia.titulo %>">
+                <div class="portada portada--<%= copia.portada %>">
+                  <span class="portada__plataforma"><%= copia.plataforma %></span>
+                  <span class="portada__titulo"><%= copia.titulo %></span>
+                  <span class="portada__formato"><%= copia.formato %></span>
+                </div>
+              </a>
+              <span class="juego__etiqueta"><%= copia.titulo %> · <%= copia.conservacion %></span>
+            </li>
+          <% }); %>
+        </ul>
+      </div>
+
+      <!-- PAGINACIÓN: enlaces normales (GET) a /perfil?pagina=N
+           #coleccion-titulo: al cargar, el navegador baja solo hasta el h2 con ese id -->
+
+      <% if (totalPaginas > 1) { %>
+        <nav class="paginacion" aria-label="Paginación de la colección">
+
+          <% if (paginaActual > 1) { %>
+            <a href="/perfil?pagina=<%= paginaActual - 1 %>#coleccion-titulo" class="boton boton--azul">← Anterior</a>
+          <% } else { %>
+            <!-- En la primera página no hay anterior: un span (no un enlace) que no se puede pulsar -->
+            <span class="boton boton--gris paginacion__desactivado" aria-disabled="true">← Anterior</span>
+          <% } %>
+
+          <ul class="paginacion__numeros">
+            <% for (var i = 1; i <= totalPaginas; i++) { %>
+              <li>
+                <% if (i === paginaActual) { %>
+                  <span class="paginacion__numero" aria-current="page"><%= i %></span>
+                <% } else { %>
+                  <a href="/perfil?pagina=<%= i %>#coleccion-titulo" class="paginacion__numero" aria-label="Página <%= i %>"><%= i %></a>
+                <% } %>
+              </li>
+            <% } %>
+          </ul>
+
+          <% if (paginaActual < totalPaginas) { %>
+            <a href="/perfil?pagina=<%= paginaActual + 1 %>#coleccion-titulo" class="boton boton--azul">Siguiente →</a>
+          <% } else { %>
+            <span class="boton boton--gris paginacion__desactivado" aria-disabled="true">Siguiente →</span>
+          <% } %>
+
+        </nav>
+      <% } %>
+    <% } %>
+  </section>
+
+</main>
+
+<%- include('partials/footer') %>

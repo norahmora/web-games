@@ -213,6 +213,60 @@
   background: var(--verde) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 12.5l3.2 3.2L17 9' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% no-repeat;
 }
 
+/* ---------- Paginación (perfil y, más adelante, catálogo) ---------- */
+.paginacion {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+}
+
+.paginacion__numeros {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  gap: 6px;
+}
+
+.paginacion__numero {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;  /* tamaño mínimo táctil */
+  min-height: 44px;
+  border-radius: 8px;
+  border: 2px solid var(--azul-borde);
+  background: var(--blanco);
+  font-family: var(--fuente-pixel);
+  font-size: 18px;
+  color: var(--azul-oscuro);
+  text-decoration: none;
+}
+
+.paginacion__numero:hover {
+  border-color: var(--azul);
+  color: var(--azul);
+}
+
+/* Página en la que estás */
+.paginacion__numero[aria-current="page"] {
+  background: var(--azul-medio);
+  border-color: var(--azul-oscuro);
+  color: var(--blanco);
+}
+
+/* Anterior / Siguiente cuando no se puede ir más allá */
+.paginacion__desactivado {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.paginacion__desactivado:active {
+  transform: none; /* que no haga el efecto de pulsado */
+}
+
 /* ---------- Nota adhesiva amarilla ---------- */
 .nota {
   margin: 0;

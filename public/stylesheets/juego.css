@@ -1,0 +1,116 @@
+/* ==========================================================
+   juego.css — ficha de un juego (views/juego.ejs)
+   El bloque se llama .ficha y no .juego porque .juego ya es
+   cada hueco de la estantería en index.css.
+   ========================================================== */
+
+.ficha {
+  padding-top: 56px;
+  padding-bottom: 96px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+/* ---------- Ventana con los datos del juego ---------- */
+.ficha__juego {
+  box-shadow: var(--sombra-ventana-grande);
+}
+
+.ficha__cuerpo {
+  display: grid;
+  grid-template-columns: 220px 1fr; /* portada | datos */
+  gap: 32px;
+  align-items: start;
+  padding: 28px 30px 30px;
+}
+
+.ficha__titulo {
+  margin: 0 0 20px;
+  font-family: var(--fuente-titulo);
+  font-weight: 400;
+  font-size: 40px;
+  line-height: 1.05;
+  color: var(--azul-oscuro);
+}
+
+/* ---------- Listas de datos (juego y copias) ---------- */
+.ficha__datos {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Cada pareja nombre / valor en una fila */
+.ficha__dato {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 2px dashed var(--azul-palido);
+}
+
+.ficha__dato:last-child {
+  border-bottom: none;
+}
+
+.ficha__dato dt {
+  font-family: var(--fuente-pixel);
+  font-size: 17px;
+  color: var(--texto-suave);
+}
+
+.ficha__dato dd {
+  margin: 0;
+  font-family: var(--fuente-pixel);
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--texto);
+  text-align: right;
+}
+
+/* ---------- Copias del usuario ---------- */
+.ficha__copias {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.ficha__lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 360px));
+  justify-content: center;
+  gap: 28px;
+}
+
+.ficha__vacio {
+  align-self: center;
+  max-width: 280px;
+  text-align: center;
+  transform: rotate(-3deg);
+}
+
+.ficha__volver {
+  align-self: flex-start;
+}
+
+/* ---------- Móvil: portada encima de los datos ---------- */
+@media (max-width: 600px) {
+  .ficha__cuerpo {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+
+  .ficha__portada {
+    width: 180px;
+    justify-self: center;
+  }
+
+  .ficha__titulo {
+    font-size: 32px;
+    text-align: center;
+  }
+}

@@ -78,6 +78,23 @@ function obtenerUsuario(id) {
   };
 }
 
+// funcion que devuelve las copias que tiene un usuario de un juego concreto
+// es lo que se ve debajo del juego en la ficha, route /juego/id
+// Devuelve un array: puede estar vacío (no lo tiene) o tener más de una
+// copia (por ejemplo, el mismo juego en físico y en digital).
+function obtenerCopiasDeJuego(usuarioId, juegoId) {
+  const usuario = obtenerUsuario(usuarioId);
+  if (!usuario) {
+    return [];
+  }
+  // filter se queda con las copias que cumplen la condición (como un
+  // stream().filter() de Java). Number(juegoId) por lo mismo que en
+  // obtenerJuegoPorId: lo que llega de la URL es texto.
+  return usuario.copias.filter(function (copia) {
+    return copia.juegoId === Number(juegoId);
+  });
+}
+
 // funcion que devuelva los juegos del usuario por fecha
 // De la más reciente a la más antigua: sirve para "Agregados recientemente"
 // (en la ruta se pueden coger solo las primeras con .slice(0, 6)).
@@ -190,6 +207,7 @@ module.exports = {
   obtenerJuegos: obtenerJuegos,
   obtenerJuegoPorId: obtenerJuegoPorId,
   obtenerUsuario: obtenerUsuario,
+  obtenerCopiasDeJuego: obtenerCopiasDeJuego,
   obtenerJuegosUsuarioPorFecha: obtenerJuegosUsuarioPorFecha,
   agregarCopia: agregarCopia,
   agregarJuego: agregarJuego

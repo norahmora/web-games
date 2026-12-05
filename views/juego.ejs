@@ -1,0 +1,87 @@
+<%- include('partials/header') %>
+
+<main class="ficha contenedor">
+
+  <!-- DATOS DEL JUEGO (games.json) -->
+  <article class="ventana ficha__juego" aria-labelledby="ficha-titulo">
+    <div class="ventana__barra">
+      <span>ficha_juego_<%= juego.id %>.exe</span>
+      <span class="ventana__botones" aria-hidden="true"><span></span><span></span></span>
+    </div>
+
+    <div class="ventana__cuerpo ficha__cuerpo">
+      <!-- Misma portada que en la estantería de Inicio -->
+      <div class="ficha__portada">
+        <div class="portada portada--<%= juego.portada %>" aria-hidden="true">
+          <span class="portada__plataforma"><%= juego.plataforma %></span>
+          <span class="portada__titulo"><%= juego.titulo %></span>
+          <span class="portada__formato"><%= juego.genero %></span>
+        </div>
+      </div>
+
+      <div class="ficha__info">
+        <h1 id="ficha-titulo" class="ficha__titulo"><%= juego.titulo %></h1>
+
+        <dl class="ficha__datos">
+          <div class="ficha__dato">
+            <dt>Plataforma</dt>
+            <dd><%= juego.plataforma %></dd>
+          </div>
+          <div class="ficha__dato">
+            <dt>Género</dt>
+            <dd><%= juego.genero %></dd>
+          </div>
+          <div class="ficha__dato">
+            <dt>Año</dt>
+            <dd><%= juego.anio %></dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </article>
+
+  <!-- COPIAS DEL USUARIO DE ESTE JUEGO (users.json) -->
+  <section class="ficha__copias" aria-labelledby="copias-titulo">
+    <h2 id="copias-titulo" class="titulo-placa"><%= copias.length > 1 ? 'Tus copias' : 'Tu copia' %></h2>
+
+    <% if (copias.length === 0) { %>
+      <p class="nota ficha__vacio">Este juego no está en tu colección.</p>
+    <% } else { %>
+      <ul class="ficha__lista">
+        <% copias.forEach(function (copia) { %>
+          <li class="ventana">
+            <div class="ventana__barra">copia_<%= copia.id %>.dat</div>
+            <dl class="ventana__cuerpo ficha__datos">
+              <div class="ficha__dato">
+                <dt>Formato</dt>
+                <dd><%= copia.formato %></dd>
+              </div>
+              <div class="ficha__dato">
+                <dt>Edición</dt>
+                <dd><%= copia.edicion %></dd>
+              </div>
+              <div class="ficha__dato">
+                <dt>Conservación</dt>
+                <dd><%= copia.conservacion %></dd>
+              </div>
+              <div class="ficha__dato">
+                <dt>Horas jugadas</dt>
+                <dd><%= copia.horasJugadas %> h</dd>
+              </div>
+              <div class="ficha__dato">
+                <dt>Añadido el</dt>
+                <!-- "2026-11-20" → "20/11/2026" -->
+                <dd><%= copia.fechaAgregado.split('-').reverse().join('/') %></dd>
+              </div>
+            </dl>
+          </li>
+        <% }); %>
+      </ul>
+    <% } %>
+  </section>
+
+  <a href="/" class="boton boton--gris ficha__volver">← Volver al inicio</a>
+
+</main>
+
+<%- include('partials/footer') %>

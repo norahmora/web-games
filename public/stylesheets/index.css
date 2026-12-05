@@ -308,6 +308,13 @@
   );
 }
 
+/* Enlace que envuelve la portada y lleva a /juego/id */
+.juego__enlace {
+  display: block;
+  width: 100%;            /* si no, encoge al ancho del texto y la portada se estrecha */
+  text-decoration: none;  /* quita el subrayado que heredaría el texto de la portada */
+}
+
 .juego__etiqueta {
   position: relative;
   top: -2px;

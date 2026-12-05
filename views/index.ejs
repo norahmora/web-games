@@ -85,11 +85,13 @@
       <ul class="estanteria__lista">
         <% juegos.forEach(function (juego) { %>
           <li class="juego">
-            <div class="portada portada--<%= juego.portada %>">
-              <span class="portada__plataforma"><%= juego.plataforma %></span>
-              <span class="portada__titulo"><%= juego.titulo %></span>
-              <span class="portada__formato"><%= juego.genero %></span>
-            </div>
+            <a href="/juego/<%= juego.id %>" class="juego__enlace" aria-label="Ver ficha de <%= juego.titulo %>">
+              <div class="portada portada--<%= juego.portada %>">
+                <span class="portada__plataforma"><%= juego.plataforma %></span>
+                <span class="portada__titulo"><%= juego.titulo %></span>
+                <span class="portada__formato"><%= juego.genero %></span>
+              </div>
+            </a>
             <span class="juego__etiqueta"><%= juego.titulo %> · <%= juego.anio %></span>
           </li>
         <% }); %>

@@ -25,9 +25,13 @@
   </div>
 
   <%
+    // PENDIENTE (sesiones): cuando haya login real, mostrar "Login" solo si
+    // NO hay sesión iniciada y "Perfil" solo si SÍ la hay (nunca los dos a la vez).
+    // Por ahora salen los dos para poder probar la página de perfil.
     var enlaces = [
       { href: '/', texto: 'Inicio', id: 'inicio' },
       { href: '/login', texto: 'Login', id: 'login' },
+      { href: '/perfil', texto: 'Perfil', id: 'perfil' },
       { href: '/contacto', texto: 'Contacto', id: 'contacto' }
     ];
   %>

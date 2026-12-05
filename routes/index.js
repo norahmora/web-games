@@ -8,6 +8,72 @@ router.get('/', function (req, res) {
   res.render('index', { title: 'Inicio', pagina: 'inicio', juegos: data.obtenerJuegos().slice(0, 6) });
 });
 
+/* Ficha de un juego: /juego/3, /juego/15... */
+// ":id" es un parámetro: Express guarda lo que venga en esa parte de la URL
+// en req.params.id (como texto, "3"; obtenerJuegoPorId ya lo pasa a número).
+router.get('/juego/:id', function (req, res, next) {
+  var juego = data.obtenerJuegoPorId(req.params.id);
+
+  // Si no existe (/juego/999 o /juego/hola), next() pasa la petición al
+  // siguiente manejador; como ninguna otra ruta coincide, acaba en el
+  // "Not Found" que ya tiene app.js.
+  if (!juego) {
+    return next();
+  }
+
+  // Las copias que tiene el usuario de este juego, para mostrarlas debajo.
+  // De momento el usuario es el 1 (usuario123) a mano: cuando haya login,
+  // se cambiará por el id del usuario que ha iniciado sesión.
+  var copias = data.obtenerCopiasDeJuego(1, req.params.id);
+
+  res.render('juego', { title: juego.titulo, pagina: 'juego', juego: juego, copias: copias });
+});
+
+/* Perfil del usuario */
+router.get('/perfil', function (req, res, next) {
+  // De momento el usuario es el 1 (usuario123) a mano: cuando haya login,
+  // se cambiará por el id del usuario que ha iniciado sesión.
+  var usuario = data.obtenerUsuario(1);
+
+  if (!usuario) {
+    return next();
+  }
+
+  // --- Paginación: últimas copias agregadas, 12 por página ---
+  var copias = data.obtenerJuegosUsuarioPorFecha(1);
+  var porPagina = 12;
+  // Math.ceil redondea hacia arriba: 26 copias / 12 = 2,16 → 3 páginas.
+  // Math.max(1, ...) para que haya al menos 1 página aunque no tenga copias.
+  var totalPaginas = Math.max(1, Math.ceil(copias.length / porPagina));
+
+  // La página llega en la URL (/perfil?pagina=2) como texto en req.query.pagina.
+  // parseInt lo pasa a número; si no hay o no es un número (?pagina=hola), es la 1.
+  var paginaActual = parseInt(req.query.pagina) || 1;
+  // Si piden una página fuera de rango (?pagina=0 o ?pagina=99), se ajusta a la primera o la última.
+  if (paginaActual < 1) {
+    paginaActual = 1;
+  }
+  if (paginaActual > totalPaginas) {
+    paginaActual = totalPaginas;
+  }
+
+  // slice(inicio, fin) corta el array sin modificarlo (fin no incluido):
+  // página 1 → slice(0, 12), página 2 → slice(12, 24), página 3 → slice(24, 36).
+  var inicio = (paginaActual - 1) * porPagina;
+  var copiasPagina = copias.slice(inicio, inicio + porPagina);
+
+  // OJO: "pagina" ya se usa para marcar el menú ('perfil'),
+  // por eso el número de página va en "paginaActual".
+  res.render('perfil', {
+    title: 'Mi perfil',
+    pagina: 'perfil',
+    usuario: usuario,
+    copias: copiasPagina,
+    paginaActual: paginaActual,
+    totalPaginas: totalPaginas
+  });
+});
+
 /* Login */
 router.get('/login', function (req, res) {
   res.render('login', { title: 'Iniciar sesión', pagina: 'login' });
