@@ -240,6 +240,15 @@
           "conservacion": "No aplica",
           "horasJugadas": 30,
           "fechaAgregado": "2026-12-05"
+        },
+        {
+          "id": 33,
+          "juegoId": 29,
+          "formato": "Físico",
+          "edicion": "Estándar",
+          "conservacion": "Precintado",
+          "horasJugadas": 5,
+          "fechaAgregado": "2026-12-07"
         }
       ]
     },
