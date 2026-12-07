@@ -1,6 +1,7 @@
 var express = require('express');
 var router = express.Router();
 var data = require('../data/data');
+var auth = require('../middleware/auth');
 
 // Paginación reutilizable (perfil y colección).
 // Recibe la lista completa y lo que llega en la URL (req.query.pagina) y
@@ -41,7 +42,7 @@ router.get('/', function (req, res) {
 /* Ficha de un juego: /juego/3, /juego/15... */
 // ":id" es un parámetro: Express guarda lo que venga en esa parte de la URL
 // en req.params.id (como texto, "3"; obtenerJuegoPorId ya lo pasa a número).
-router.get('/juego/:id', function (req, res, next) {
+router.get('/juego/:id', auth, function (req, res, next) {
   var juego = data.obtenerJuegoPorId(req.params.id);
 
   // Las copias que tiene el usuario de este juego, para mostrarlas debajo.
@@ -96,7 +97,7 @@ router.post('/copia/:id/eliminar', function (req, res, next) {
 });
 
 /* Catálogo completo de juegos (games.json), 12 por página */
-router.get('/coleccion', function (req, res) {
+router.get('/coleccion', auth, function (req, res) {
   var paginado = paginar(data.obtenerJuegos(), req.query.pagina, 12);
 
   res.render('coleccion', {
