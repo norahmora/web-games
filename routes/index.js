@@ -192,6 +192,13 @@ router.post('/login', function (req, res) {
   res.redirect('/coleccion');
 });
 
+//* Logout */
+router.get('/logout', function (req, res) {
+  req.session.destroy(function () {
+    res.redirect('/');
+  });
+});
+
 /* Contacto */
 router.get('/contacto', function (req, res) {
   res.render('contacto', { title: 'Contacto', pagina: 'contacto' });

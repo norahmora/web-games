@@ -25,9 +25,6 @@
   </div>
 
   <%
-    // PENDIENTE (sesiones): cuando haya login real, mostrar "Login" solo si
-    // NO hay sesión iniciada y "Perfil" solo si SÍ la hay (nunca los dos a la vez).
-    // Por ahora salen los dos para poder probar la página de perfil.
     var enlaces = [
       { href: '/', texto: 'Inicio', id: 'inicio' },
       { href: '/coleccion', texto: 'Catálogo', id: 'coleccion' },
@@ -35,10 +32,15 @@
       { href: '/perfil', texto: 'Perfil', id: 'perfil' },
       { href: '/contacto', texto: 'Contacto', id: 'contacto' }
     ];
+    var logueado = locals.session && locals.session.usuarioId;
+    var visibles = enlaces.filter(function (e) { return !(logueado && e.id === 'login'); });
   %>
   <nav class="nav" aria-label="Principal">
-    <% enlaces.forEach(function (enlace) { %>
+    <% visibles.forEach(function (enlace) { %>
       <a href="<%= enlace.href %>" class="nav__enlace" <%- enlace.id === locals.pagina ? 'aria-current="page"' : '' %>><%= enlace.texto %></a>
     <% }); %>
+    <% if (logueado) { %>
+      <a href="/logout" class="nav__enlace">Cerrar sesión</a>
+    <% } %>
   </nav>
 </header>
