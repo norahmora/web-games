@@ -34,24 +34,14 @@
         <a href="/contacto">¿Olvidaste tu contraseña?</a>
       </div>
 
+      <% if (locals.error) { %>
+        <p role="alert">Usuario o contraseña incorrectos.</p>
+      <% } %>
+      
       <button type="submit" class="boton boton--azul boton--grande boton--ancho boton-pulsar">Entrar</button>
 
       <p class="login__registro">¿Aún no tienes cuenta? <a href="/contacto">Escríbenos</a></p>
     </form>
-
-    <% if (locals.enviado) { %>
-      <div class="aviso">
-        <div class="aviso__caja" role="alertdialog" aria-labelledby="aviso-titulo">
-          <div class="aviso__barra">Mensaje del sistema</div>
-          <div class="aviso__cuerpo">
-            <svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#3cb043"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <p id="aviso-titulo" class="aviso__titulo">¡Sesión iniciada!</p>
-            <p class="aviso__texto">Inicio de sesión simulado. En la próxima entrega te llevará a tu catálogo personal.</p>
-            <a href="/login" class="boton boton--gris">Aceptar</a>
-          </div>
-        </div>
-      </div>
-    <% } %>
   </div>
 
   <aside class="login__aside">

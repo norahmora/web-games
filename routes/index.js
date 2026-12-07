@@ -181,7 +181,14 @@ router.get('/login', function (req, res) {
 
 // Simulación de login
 router.post('/login', function (req, res) {
-  res.render('login', { title: 'Iniciar sesión', pagina: 'login', enviado: true });
+  var usuario = data.validarUsuario(req.body.username, req.body.password);
+
+  if (!usuario) {
+    return res.render('login', { title: 'Iniciar sesión', pagina: 'login', error: true });
+  }
+
+  req.session.usuarioId = usuario.id;
+  res.redirect('/coleccion');
 });
 
 /* Contacto */

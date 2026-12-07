@@ -12,6 +12,14 @@ const rutaArchivo = path.join(__dirname, 'games.json');
 // Igual para el archivo de usuarios (credenciales + copias de cada uno)
 const rutaUsuarios = path.join(__dirname, 'users.json');
 
+//Funcion para validar al usuario
+function validarUsuario(username, password) {
+  var archivo = JSON.parse(fs.readFileSync(path.join(__dirname, 'users.json'), 'utf8'));
+  return archivo.usuarios.find(function (u) {
+    return u.usuario === username && u.contrasena === password;
+  }) || null;
+}
+
 // Lee un archivo JSON y lo convierte en objeto de JavaScript.
 // Se lee en cada llamada (y no una sola vez con require) para que, si se
 // cambia el JSON, el cambio se vea sin reiniciar el servidor.
@@ -300,6 +308,7 @@ function guardarJSON(ruta, datos) {
 //   const data = require('../data/data');
 //   data.obtenerJuegos(), data.obtenerJuegoPorId(req.params.id), data.obtenerUsuario(1)...
 module.exports = {
+  
   obtenerJuegos: obtenerJuegos,
   obtenerJuegoPorId: obtenerJuegoPorId,
   obtenerUsuario: obtenerUsuario,
@@ -309,5 +318,6 @@ module.exports = {
   agregarJuego: agregarJuego,
   PORTADAS: PORTADAS,
   eliminarJuego: eliminarJuego,
-  eliminarCopia: eliminarCopia
+  eliminarCopia: eliminarCopia,
+  validarUsuario: validarUsuario
 };
