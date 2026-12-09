@@ -39,8 +39,5 @@
     <% visibles.forEach(function (enlace) { %>
       <a href="<%= enlace.href %>" class="nav__enlace" <%- enlace.id === locals.pagina ? 'aria-current="page"' : '' %>><%= enlace.texto %></a>
     <% }); %>
-    <% if (logueado) { %>
-      <a href="/logout" class="nav__enlace">Cerrar sesión</a>
-    <% } %>
   </nav>
 </header>

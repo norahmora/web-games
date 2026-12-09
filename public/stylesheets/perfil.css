@@ -172,3 +172,26 @@
   margin-top: 20px;
   transform: rotate(-4deg);
 }
+
+.perfil__acciones {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+.perfil__cerrar-sesion {
+  display: inline-block;
+  padding: 0.6rem 1.4rem;
+  background: #d62828;
+  color: #ffffff;
+  border: 2px solid #8f1414;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.perfil__cerrar-sesion:hover,
+.perfil__cerrar-sesion:focus-visible {
+  background: #b31f1f;
+}
