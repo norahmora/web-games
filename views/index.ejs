@@ -99,11 +99,11 @@
       </ul>
     </div>
 
-    <%# PENDIENTE (sesiones): cambiar este enlace según haya sesión iniciada o no:
-        - SIN sesión: el de ahora → /login "Inicia sesión para ver tu colección completa →"
-        - CON sesión: → /coleccion "Ver catálogo →"
-        (la misma comprobación de sesión que decida si el menú muestra Login o Perfil) %>
-    <a href="/login" class="recientes__enlace">Inicia sesión para ver tu colección completa →</a>
+    <% if (locals.session && locals.session.usuarioId) { %>
+      <a href="/coleccion" class="recientes__enlace">Ver catálogo →</a>
+    <% } else { %>
+      <a href="/login" class="recientes__enlace">Inicia sesión para ver tu colección completa →</a>
+    <% } %>
   </section>
 
   <!-- INFO  -->
