@@ -177,11 +177,20 @@ router.post('/agregar-copia', function (req, res) {
 
 /* Login */
 router.get('/login', function (req, res) {
+  // Si ya hay sesión iniciada, no tiene sentido mostrar el formulario
+  if (req.session.usuarioId) {
+    return res.redirect('/coleccion');
+  }
   res.render('login', { title: 'Iniciar sesión', pagina: 'login' });
 });
 
 // Simulación de login
 router.post('/login', function (req, res) {
+  // Evita iniciar sesión de nuevo si ya hay una activa
+  if (req.session.usuarioId) {
+    return res.redirect('/coleccion');
+  }
+
   var usuario = data.validarUsuario(req.body.username, req.body.password);
 
   if (!usuario) {
