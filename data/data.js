@@ -96,6 +96,7 @@ function obtenerUsuario(id) {
     usuario: usuario.usuario,
     nombre: usuario.nombre,
     correo: usuario.correo,
+    rol: usuario.rol,
     totalCopias: copias.length,
     copias: copias
   };
@@ -297,6 +298,13 @@ function eliminarCopia(usuarioId, copiaId) {
 
 
 // Escribe el objeto en el archivo JSON (lo contrario que leerJSON).
+// ¿El usuario tiene rol de administrador? Se lee siempre del JSON (y no de la
+// sesión) para que, si se le cambia el rol, tenga efecto en la siguiente petición.
+function esAdmin(usuarioId) {
+  const usuario = obtenerUsuario(usuarioId);
+  return Boolean(usuario) && usuario.rol === 'admin';
+}
+
 // JSON.stringify(datos, null, 2): el 2 son los espacios de sangría, para que
 // el archivo siga siendo legible.
 function guardarJSON(ruta, datos) {
@@ -319,5 +327,6 @@ module.exports = {
   PORTADAS: PORTADAS,
   eliminarJuego: eliminarJuego,
   eliminarCopia: eliminarCopia,
-  validarUsuario: validarUsuario
+  validarUsuario: validarUsuario,
+  esAdmin: esAdmin
 };

@@ -2,6 +2,7 @@ var express = require('express');
 var router = express.Router();
 var data = require('../data/data');
 var auth = require('../middleware/auth');
+var admin = require('../middleware/admin');
 
 // Paginación reutilizable (perfil y colección).
 // Recibe la lista completa y lo que llega en la URL (req.query.pagina) y
@@ -63,14 +64,16 @@ router.get('/juego/:id', auth, function (req, res, next) {
     title: juego ? juego.titulo : 'Juego eliminado',
     pagina: 'juego',
     juego: juego || null,
-    copias: copias
+    copias: copias,
+    // Para mostrar u ocultar la × de "Eliminar juego"
+    esAdmin: data.esAdmin(req.session.usuarioId)
   });
 });
 
 /* Eliminar un juego del catálogo */
 // POST y no DELETE: un <form> de HTML solo sabe enviar GET o POST.
-// PENDIENTE (roles): comprobar aquí que el usuario de la sesión es admin.
-router.post('/juego/:id/eliminar', function (req, res, next) {
+// auth: hay sesión → admin: el usuario tiene rol "admin" (si no, 403).
+router.post('/juego/:id/eliminar', auth, admin, function (req, res, next) {
   var eliminado = data.eliminarJuego(req.params.id);
   if (!eliminado) {
     return next();
@@ -128,7 +131,7 @@ router.post('/agregar-juego', function (req, res) {
 });
 
 /* Perfil del usuario */
-router.get('/perfil', function (req, res, next) {
+router.get('/perfil', auth, function (req, res, next) {
   // De momento el usuario es el 1 (usuario123) a mano: cuando haya login,
   // se cambiará por el id del usuario que ha iniciado sesión.
   var usuario = data.obtenerUsuario(1);

@@ -6,6 +6,7 @@
       "contrasena": "contraseña123",
       "nombre": "Usuario de prueba",
       "correo": "usuario123@gameshelf.test",
+      "rol": "admin",
       "copias": [
         {
           "id": 1,
@@ -258,6 +259,7 @@
       "contrasena": "pixel2000",
       "nombre": "Pixel Fan",
       "correo": "pixelfan@gameshelf.test",
+      "rol": "usuario",
       "copias": [
         {
           "id": 27,

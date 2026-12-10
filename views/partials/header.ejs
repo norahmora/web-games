@@ -33,7 +33,11 @@
       { href: '/contacto', texto: 'Contacto', id: 'contacto' }
     ];
     var logueado = locals.session && locals.session.usuarioId;
-    var visibles = enlaces.filter(function (e) { return !(logueado && e.id === 'login'); });
+    // Con sesión se oculta Login; sin sesión se oculta Perfil.
+    var visibles = enlaces.filter(function (e) {
+      if (logueado) return e.id !== 'login';
+      return e.id !== 'perfil';
+    });
   %>
   <nav class="nav" aria-label="Principal">
     <% visibles.forEach(function (enlace) { %>

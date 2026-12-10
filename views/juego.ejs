@@ -9,8 +9,13 @@
         <span>ficha_juego_<%= juego.id %>.exe</span>
         <span class="ventana__botones">
           <span aria-hidden="true"></span>
-          <!-- La cruz no borra: abre el modal de confirmación (#eliminar-juego, con :target) -->
-          <a href="#eliminar-juego" class="ventana__cerrar" aria-label="Eliminar <%= juego.titulo %> del catálogo">×</a>
+          <% if (locals.esAdmin) { %>
+            <!-- La cruz no borra: abre el modal de confirmación (#eliminar-juego, con :target) -->
+            <a href="#eliminar-juego" class="ventana__cerrar" aria-label="Eliminar <%= juego.titulo %> del catálogo">×</a>
+          <% } else { %>
+            <!-- Sin permiso para borrar: botón decorativo, como en las demás ventanas -->
+            <span aria-hidden="true"></span>
+          <% } %>
         </span>
       </div>
 
@@ -110,7 +115,7 @@
 
   <!-- ===== MODALES DE CONFIRMACIÓN (solo CSS, con :target, como el de "Añadir copia") ===== -->
 
-  <% if (juego) { %>
+  <% if (juego && locals.esAdmin) { %>
     <div id="eliminar-juego" class="modal" role="dialog" aria-labelledby="eliminar-juego-titulo">
       <div class="ventana modal__ventana">
         <div class="ventana__barra">
