@@ -69,7 +69,9 @@
           <li>Ficha de cada copia: edición, estado y horas jugadas</li>
         </ul>
         <div class="hero__botones">
-          <a href="/login" class="boton boton--azul boton--grande boton-pulsar" id="btn-login">Iniciar sesión</a>
+          <% if (!(locals.session && locals.session.usuarioId)) { %>
+            <a href="/login" class="boton boton--azul boton--grande boton-pulsar" id="btn-login">Iniciar sesión</a>
+          <% } %>
           <a href="/contacto" class="boton boton--gris boton--grande">Contactar</a>
         </div>
       </div>
